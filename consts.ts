@@ -8,3 +8,12 @@ export class ArtURLs {
         this.pixel = pixel
     }
 }
+
+export class FileCategory{
+    "name": string
+    "files": string[]
+}
+
+export class FileList{
+    folders: FileCategory[] = []
+}

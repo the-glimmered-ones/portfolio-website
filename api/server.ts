@@ -3,15 +3,7 @@ import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
-import { ArtURLs } from "../consts";
-
-class FileCategory{
-    "name": string
-    "files": string[]
-}
-class FileList{
-    folders: FileCategory[] = []
-}
+import { FileList, ArtURLs } from "../consts";
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
@@ -20,44 +12,44 @@ const ART_STORE_URL = "https://y1srumwmhlmocc73.private.blob.vercel-storage.com/
 console.log(PORT)
 
 //https://vercel.com/docs/vercel-blob/using-blob-sdk#read-write-tokens
-async function serveRes(url: string, subfolder: string = ""){
-    let filePath = url.slice(url.indexOf("art/") + ("art/").length)
-    if (subfolder == "digital" || subfolder == "pixel"){
-        const pathStart = filePath.slice(0,filePath.indexOf(subfolder)+ subfolder.length)
-        const pathEnd = filePath.slice(pathStart.length)
-        filePath = pathStart + "-art" + pathEnd
-    }
-    const foundTexture = new URL(ART_STORE_URL + filePath)
-    console.log("url: ", foundTexture.toString())
+// async function serveRes(url: string, subfolder: string = ""){
+//     let filePath = url.slice(url.indexOf("art/") + ("art/").length)
+//     if (subfolder == "digital" || subfolder == "pixel"){
+//         const pathStart = filePath.slice(0,filePath.indexOf(subfolder)+ subfolder.length)
+//         const pathEnd = filePath.slice(pathStart.length)
+//         filePath = pathStart + "-art" + pathEnd
+//     }
+//     const foundTexture = new URL(ART_STORE_URL + filePath)
+//     console.log("url: ", foundTexture.toString())
     
-    // const token = process.env.BLOB_READ_WRITE_TOKEN;
-    // const options = {
-    //     headers: {
-    //         "Authorization": `Bearer ${token}`,
-    //     },
-    // };
+//     // const token = process.env.BLOB_READ_WRITE_TOKEN;
+//     // const options = {
+//     //     headers: {
+//     //         "Authorization": `Bearer ${token}`,
+//     //     },
+//     // };
  
-    // Server: issue a signed token. `issueSignedToken` calls the Blob
-    // control API, so cache the result and reuse it across requests until it's
-    // near expiry to avoid a network round-trip on every URL you sign.
-    const token = await issueSignedToken({
-    pathname: foundTexture.pathname.slice(1),
-    operations: ['get'],
-    validUntil: Date.now() + 60 * 60 * 1000,
-    });
+//     // Server: issue a signed token. `issueSignedToken` calls the Blob
+//     // control API, so cache the result and reuse it across requests until it's
+//     // near expiry to avoid a network round-trip on every URL you sign.
+//     const token = await issueSignedToken({
+//     pathname: foundTexture.pathname.slice(1),
+//     operations: ['get'],
+//     validUntil: Date.now() + 60 * 60 * 1000,
+//     });
     
-    // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
-    const { presignedUrl } = await presignUrl(token, {
-    operation: 'get',
-    pathname: foundTexture.pathname.slice(1),
-    access: 'private',
-    validUntil: Date.now() + 5 * 60 * 1000,
-    });
+//     // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
+//     const { presignedUrl } = await presignUrl(token, {
+//     operation: 'get',
+//     pathname: foundTexture.pathname.slice(1),
+//     access: 'private',
+//     validUntil: Date.now() + 5 * 60 * 1000,
+//     });
     
-    const res = await fetch(presignedUrl);
-    return res;
+//     const res = await fetch(presignedUrl);
+//     return res;
 
-}
+// }
 
 async function serveAll() {
     const artFiles = Bun.file("/etc/secrets/art-filenames.json");
@@ -131,7 +123,7 @@ const server = Bun.serve({
     websocket: {
         data: {} as Client,
         async open(ws) {
-            console.log(ws.remoteAddress, " connected")
+            //console.log(ws.remoteAddress, " connected")
             if (!ws.data.recievedArt) {
                 ws.send(JSON.stringify(await serveAll()))
                 ws.data.recievedArt = true
