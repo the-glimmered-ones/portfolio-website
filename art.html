@@ -17,9 +17,7 @@
                 font-size: medium;
                 color: lightgray;
             }
-
-            /* Style the button that is used to open and close the collapsible content */
-            .collapsor {
+            .collapsible {
             background-color: #393939;
             color: whitesmoke;
             cursor: pointer;
@@ -31,21 +29,18 @@
             font-size: 15px;
             font-family: inherit;
             margin-top: 30px;
-            margin-bottom: 15px;
             }
-
-            /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
-            .active, .collapsor:hover {
+            .collapsible:hover {
             background-color: black;
             }
 
             /* Style the collapsible content. Note: hidden by default */
             .content {
             padding: 0 18px;
-            background-color: white;
+            background-color: black;
             max-height: 0;
-            transition: max-height 0.2s ease-out;
-            display: none;
+            transition: max-height 0.1s ease-out;
+            overflow: hidden;
             }
         </style>
     </head>
@@ -57,9 +52,17 @@
             <span>27 January 2025, 08:29:23
             </span></div>-->
             <div style="padding-left:50px">
-                <span> Hi this describes what i think about art and why i make it</span>
-                <button class="collapsor" style="width:100%"> Digital</button>
-                <div class="content">
+                <span>Hi this describes what i think about art and why i make it</span>
+                <button class="collapsible" style="width:100%">Digital</button>
+                <div class="content" id="digital-contents">
+                    <span>hi stuff goes here</span>
+                </div>
+                <button class="collapsible" style="width:100%">Pixel</button>
+                <div class="content" id="pixel-contents">
+                    <span>hi stuff goes here</span>
+                </div>
+                <button class="collapsible" style="width:100%">Pen & Ink</button>
+                <div class="content" id="pen-and-ink-contents">
                     <span>hi stuff goes here</span>
                 </div>
             </div>
