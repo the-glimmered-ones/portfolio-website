@@ -77,6 +77,6 @@ function createImages(urlList: Response[], category: ImageCategory){
         div.append(span)
         destination.append(div)
         img.src = url.url.toString()
-        console.log(url)
+        console.log(url.url.toString())
     }
 }
