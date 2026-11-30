@@ -42,7 +42,7 @@ const enum ImageCategory{
     PEN_AND_INK,
     PIXEL
 }
-function createImages(urlList: Response[], category: ImageCategory){
+async function createImages(urlList: Response[], category: ImageCategory){
     let destination;
     switch (category){
         case ImageCategory.DIGITAL:
@@ -76,7 +76,7 @@ function createImages(urlList: Response[], category: ImageCategory){
         span.textContent = "Description"
         div.append(span)
         destination.append(div)
-        img.src = url.url
-        console.log(url.url)
+        img.src = await url.text()
+        console.log(url.blob())
     }
 }
