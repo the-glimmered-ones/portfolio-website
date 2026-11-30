@@ -70,7 +70,7 @@ async function serveAll() {
         }
 
         const token = await issueSignedToken({
-        pathname: path,
+        pathname: filePath,
         operations: ['get'],
         // validUntil: Date.now() + 60 * 60 * 1000,
         });
@@ -78,7 +78,7 @@ async function serveAll() {
         // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
         const { presignedUrl } = await presignUrl(token, {
         operation: 'get',
-        pathname: path,
+        pathname: filePath,
         access: 'private',
         // validUntil: Date.now() + 5 * 60 * 1000,
         });
