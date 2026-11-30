@@ -3,6 +3,7 @@ import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
 import { get, issueSignedToken, presignUrl } from '@vercel/blob'
+import { file } from "bun"
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
@@ -21,8 +22,8 @@ async function serveRes(url: string, subfolder: string = ""){
     const foundTexture = new URL(ART_STORE_URL + filePath)
     console.log("url: ", foundTexture.toString())
     const artFiles = Bun.file("/etc/secrets/art-filenames.json");
-    const fileList: JSON = await artFiles.json()
-    const digitalFiles = fileList.parse("folders")
+    const fileList = await artFiles.text()
+    const digitalFiles = JSON.parse(fileList)
     console.log(digitalFiles)
     // const token = process.env.BLOB_READ_WRITE_TOKEN;
     // const options = {
