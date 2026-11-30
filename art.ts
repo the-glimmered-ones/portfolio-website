@@ -1,20 +1,22 @@
 import { ArtURLs } from "./consts";
 
 // var ART_STORE_URL = "https://y1srumwmhlmocc73.private.blob.vercel-storage.com/";
-// var fileName = ""//TODO: gitignore/secret list of filenames
-// var path = "art/digital/" + fileName;
-// if (!document.URL.includes("portfolio-website/")){
-//    path = "/" + path
-// }
-
-const ws = new WebSocket("/art/")
-
-ws.addEventListener("message", (event) => {
-    let msg: ArtURLs = JSON.parse(event.data)
-    console.log(msg.digital)
-    console.log(msg.penAndInk)
-    console.log(msg.pixel)
-})
+var fileName = ""
+var path = "art/digital/" + fileName;
+let ws: WebSocket;
+if (!document.URL.includes("portfolio-website/")){
+    path = "/" + path
+    ws = new WebSocket("/art/")
+    ws.addEventListener("message", (event) => {
+        let msg: ArtURLs = JSON.parse(event.data)
+        // console.log(msg.digital)
+        // console.log(msg.penAndInk)
+        // console.log(msg.pixel)
+        createImages(msg.digital, ImageCategory.DIGITAL)
+        createImages(msg.penAndInk, ImageCategory.PEN_AND_INK)
+        createImages(msg.pixel, ImageCategory.PIXEL)
+    })
+}
 
 // const img = <HTMLElement>document.getElementById("img")
 // img.setAttribute("src", path)
@@ -23,7 +25,6 @@ ws.addEventListener("message", (event) => {
 // img.style.maxWidth = "500px"
 
 const coll: HTMLCollectionOf<HTMLElement> = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("collapsible");
-console.log(document.getElementsByClassName("collapsible"))
 for (let i = 0; i < coll.length; i++) {
   coll[i].addEventListener("click", function() {
     this.classList.toggle("active");
@@ -34,4 +35,47 @@ for (let i = 0; i < coll.length; i++) {
       content.style.maxHeight = content.scrollHeight + "px";
     }
   });
+}
+
+const enum ImageCategory{
+    DIGITAL,
+    PEN_AND_INK,
+    PIXEL
+}
+function createImages(urlList: string[], category: ImageCategory){
+    let destination;
+    switch (category){
+        case ImageCategory.DIGITAL:
+            destination = document.getElementById("digital-content")
+            break
+        case ImageCategory.PEN_AND_INK:
+            destination = document.getElementById("pen-and-ink-content")
+            break
+        case ImageCategory.PIXEL:
+            destination = document.getElementById("pixel-content")
+            break
+        default:
+            throw new Error("bad category")
+    }
+
+    for (let url of urlList){
+        if (!destination) {return}
+        // destination.innerHTML += `<div class="show-lightbox">
+        //     <img id="img" style="width: 200px; height: 200px;"><br>
+        //     <span>Description</span></div>`
+        const div = new HTMLDivElement()
+        div.className = "show-lightbox"
+        const img = new HTMLImageElement()
+        img.className = "art"
+        img.style.width = "200px"
+        img.style.height = "200px"
+        div.append(img)
+        div.append(new HTMLBRElement())
+        const span = new HTMLSpanElement()
+        span.textContent = "Description"
+        div.append(span)
+        destination.append(div)
+        img.src = url
+        console.log(url)
+    }
 }

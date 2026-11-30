@@ -23,7 +23,7 @@
             cursor: pointer;
             padding: 15px 25px;
             width: 100%;
-            border: none;
+            border: 1px solid;
             text-align: left;
             outline: none;
             font-size: 15px;
@@ -32,6 +32,10 @@
             }
             .collapsible:hover {
             background-color: black;
+            }
+            .active {
+                color: rgb(50, 224, 50);
+                text-decoration: underline
             }
 
             /* Style the collapsible content. Note: hidden by default */
@@ -54,15 +58,15 @@
             <div style="padding-left:50px">
                 <span>Hi this describes what i think about art and why i make it</span>
                 <button class="collapsible" style="width:100%">Digital</button>
-                <div class="content" id="digital-contents">
+                <div class="content" id="digital-content">
                     <span>hi stuff goes here</span>
                 </div>
                 <button class="collapsible" style="width:100%">Pixel</button>
-                <div class="content" id="pixel-contents">
+                <div class="content" id="pixel-content">
                     <span>hi stuff goes here</span>
                 </div>
                 <button class="collapsible" style="width:100%">Pen & Ink</button>
-                <div class="content" id="pen-and-ink-contents">
+                <div class="content" id="pen-and-ink-content">
                     <span>hi stuff goes here</span>
                 </div>
             </div>

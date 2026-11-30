@@ -24,7 +24,6 @@ else {
     startIndex = document.URL.indexOf(HOST_WEBSITE)+HOST_WEBSITE.length
 }
 const address = document.URL.substring(startIndex, document.URL.indexOf(".html"))
-console.log(address)
 addEventListener("load", () => {
     const btn = document.getElementById(address);
     btn.style.textDecoration = "underline solid 2px";
