@@ -1,8 +1,8 @@
 export class ArtURLs {
-    digital: Response[] = []
-    penAndInk: Response[] = []
-    pixel: Response[] = []
-    constructor(digital: Response[], penAndInk: Response[], pixel: Response[]){
+    digital: string[] = []
+    penAndInk: string[] = []
+    pixel: string[] = []
+    constructor(digital: string[], penAndInk: string[], pixel: string[]){
         this.digital = digital
         this.penAndInk = penAndInk
         this.pixel = pixel

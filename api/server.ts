@@ -58,9 +58,9 @@ async function serveAll() {
     const digitalFiles = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.files
     const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
     const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
-    const digitalURLs: Response[] = []
-    const penAndInkURLs: Response[] = []
-    const pixelURLs: Response[] = []
+    const digitalURLs: string[] = []
+    const penAndInkURLs: string[] = []
+    const pixelURLs: string[] = []
 
     async function signURL(path: string) {
         const token = await issueSignedToken({
@@ -78,7 +78,7 @@ async function serveAll() {
         });
         console.log(presignedUrl)
 
-        return await fetch(presignedUrl);
+        return presignedUrl;
     }
 
     //let res = new Response();
