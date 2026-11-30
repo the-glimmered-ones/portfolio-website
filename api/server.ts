@@ -75,6 +75,7 @@ async function serveAll() {
         access: 'private',
         validUntil: Date.now() + 5 * 60 * 1000,
         });
+        console.log(presignedUrl)
 
         return presignedUrl;
     }
