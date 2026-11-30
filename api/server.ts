@@ -3,6 +3,7 @@ import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
+import { ArtURLs } from "../consts";
 
 class FileCategory{
     "name": string
@@ -98,7 +99,7 @@ async function serveAll() {
         pixelURLs.push(await signURL(i))
     }
     
-    return new ArtURLS(digitalURLs, penAndInkURLs, pixelURLs);
+    return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs);
 }
 
 class Client {

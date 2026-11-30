@@ -1,4 +1,4 @@
-class ArtURLS {
+export class ArtURLs {
     digital: string[] = []
     penAndInk: string[] = []
     pixel: string[] = []
