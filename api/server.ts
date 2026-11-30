@@ -21,8 +21,9 @@ async function serveRes(url: string, subfolder: string = ""){
     const foundTexture = new URL(ART_STORE_URL + filePath)
     console.log("url: ", foundTexture.toString())
     const artFiles = Bun.file("/etc/secrets/art-filenames.json");
-    const fileList = await artFiles.text()
-    console.log(fileList)
+    const fileList: JSON = await artFiles.json()
+    const digitalFiles = fileList.parse("folders")
+    console.log(digitalFiles)
     // const token = process.env.BLOB_READ_WRITE_TOKEN;
     // const options = {
     //     headers: {
