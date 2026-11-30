@@ -4,6 +4,7 @@ import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
 import { FileList, ArtURLs } from "../consts";
+import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client"
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
@@ -66,7 +67,6 @@ async function serveAll() {
         pathname: path,
         operations: ['get'],
         validUntil: Date.now() + 60 * 60 * 1000,
-        token: process.env.BLOB_READ_WRITE_TOKEN
         });
 
         // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
@@ -82,15 +82,15 @@ async function serveAll() {
     }
 
     //let res = new Response();
-    for (let i of digitalFiles){
-        digitalURLs.push(await signURL(i))
+    for (let path of digitalFiles){
+        digitalURLs.push(await signURL(path))
         //res = await fetch(presignedUrl);
     }
-    for (let i of penAndInkFiles){
-        penAndInkURLs.push(await signURL(i))
+    for (let path of penAndInkFiles){
+        penAndInkURLs.push(await signURL(path))
     }
-    for (let i of pixelFiles){
-        pixelURLs.push(await signURL(i))
+    for (let path of pixelFiles){
+        pixelURLs.push(await signURL(path))
     }
     
     return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs);
@@ -119,7 +119,7 @@ const server = Bun.serve({
         if (req.url.includes("/art/") && server.upgrade(req, { data: {recievedArt: false} })) {
             return; // do not return a Response
         }
-        console.log(req.url)
+        //console.log(req.url)
         return new Response("no route assigned for this url", {status: 420})
     },
     websocket: {
