@@ -63,15 +63,15 @@ function createImages(urlList: string[], category: ImageCategory){
         // destination.innerHTML += `<div class="show-lightbox">
         //     <img id="img" style="width: 200px; height: 200px;"><br>
         //     <span>Description</span></div>`
-        const div = new HTMLDivElement()
+        const div = document.createElement("div")
         div.className = "show-lightbox"
-        const img = new HTMLImageElement()
+        const img = document.createElement("img")
         img.className = "art"
         img.style.width = "200px"
         img.style.height = "200px"
         div.append(img)
-        div.append(new HTMLBRElement())
-        const span = new HTMLSpanElement()
+        div.append(document.createElement("br"))
+        const span = document.createElement("span")
         span.textContent = "Description"
         div.append(span)
         destination.append(div)
