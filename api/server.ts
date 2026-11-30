@@ -130,6 +130,7 @@ const server = Bun.serve({
     websocket: {
         data: {} as Client,
         async open(ws) {
+            console.log(ws.remoteAddress, " connected")
             if (!ws.data.recievedArt) {
                 ws.send(JSON.stringify(await serveAll()))
                 ws.data.recievedArt = true
