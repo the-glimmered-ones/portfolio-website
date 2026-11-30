@@ -76,7 +76,8 @@ async function createImages(urlList: Response[], category: ImageCategory){
         span.textContent = "Description"
         div.append(span)
         destination.append(div)
-        img.src = URL.createObjectURL(await url.blob())
+        //console.log(await url.blob())
+        //img.src = URL.createObjectURL()
         console.log(url.type, URL.createObjectURL(await url.blob()))
     }
 }
