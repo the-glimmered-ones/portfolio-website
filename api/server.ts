@@ -2,9 +2,8 @@ import index from "../index.html"
 import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
-import { issueSignedToken, parseStoreIdFromDelegationToken, presignUrl } from '@vercel/blob'
-import { FileList, ArtURLs } from "../consts";
-import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client"
+import { issueSignedToken, presignUrl } from '@vercel/blob'
+import { FileList, ArtURLs, FileCategory } from "../consts";
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
@@ -62,7 +61,14 @@ async function serveAll() {
     const penAndInkURLs: string[] = []
     const pixelURLs: string[] = []
 
-    async function signURL(path: string) {
+    async function signURL(path: string, subfolder: string) {
+        let filePath = subfolder + "/" + path
+        if (subfolder == "digital" || subfolder == "pixel"){
+            const pathStart = filePath.slice(0,filePath.indexOf(subfolder) + subfolder.length)
+            const pathEnd = filePath.slice(pathStart.length)
+            filePath = pathStart + "-art" + pathEnd
+        }
+
         const token = await issueSignedToken({
         pathname: path,
         operations: ['get'],
@@ -83,14 +89,14 @@ async function serveAll() {
 
     //let res = new Response();
     for (let path of digitalFiles){
-        digitalURLs.push(await signURL(path))
+        digitalURLs.push(await signURL(path, "digital"))
         //res = await fetch(presignedUrl);
     }
     for (let path of penAndInkFiles){
-        penAndInkURLs.push(await signURL(path))
+        penAndInkURLs.push(await signURL(path, "pen-and-ink"))
     }
     for (let path of pixelFiles){
-        pixelURLs.push(await signURL(path))
+        pixelURLs.push(await signURL(path, "pixel"))
     }
     
     return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs);
