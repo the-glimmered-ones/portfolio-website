@@ -4,7 +4,7 @@ var path = "art/digital/" + fileName;
 if (!document.URL.includes("portfolio-website/")){
    path = "/" + path
 }
-const ws = new WebSocket(window.location.host)
+const ws = new WebSocket("/")
 
 ws.addEventListener("message", (event) => {
     let msg: ArtURLS = JSON.parse(event.data)
