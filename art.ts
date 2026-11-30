@@ -78,6 +78,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         destination.append(div)
         console.log(url)
         img.src = url
-        console.log((await fetch(url)).blob())
+        const res = (await fetch(url)).blob()
+        console.log(res)
     }
 }
