@@ -2,7 +2,7 @@ import index from "../index.html"
 import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
-import { issueSignedToken, presignUrl } from '@vercel/blob'
+import { issueSignedToken, parseStoreIdFromDelegationToken, presignUrl } from '@vercel/blob'
 import { FileList, ArtURLs } from "../consts";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client"
 
@@ -58,15 +58,15 @@ async function serveAll() {
     const digitalFiles = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.files
     const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
     const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
-    const digitalURLs: string[] = []
-    const penAndInkURLs: string[] = []
-    const pixelURLs: string[] = []
-    
+    const digitalURLs: Response[] = []
+    const penAndInkURLs: Response[] = []
+    const pixelURLs: Response[] = []
+
     async function signURL(path: string) {
         const token = await issueSignedToken({
         pathname: path,
         operations: ['get'],
-        validUntil: Date.now() + 60 * 60 * 1000,
+        // validUntil: Date.now() + 60 * 60 * 1000,
         });
 
         // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
@@ -74,11 +74,11 @@ async function serveAll() {
         operation: 'get',
         pathname: path,
         access: 'private',
-        validUntil: Date.now() + 5 * 60 * 1000,
+        // validUntil: Date.now() + 5 * 60 * 1000,
         });
         console.log(presignedUrl)
 
-        return presignedUrl;
+        return await fetch(presignedUrl);
     }
 
     //let res = new Response();
