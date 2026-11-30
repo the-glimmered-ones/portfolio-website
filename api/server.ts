@@ -60,12 +60,13 @@ async function serveAll() {
     const digitalURLs: string[] = []
     const penAndInkURLs: string[] = []
     const pixelURLs: string[] = []
-
+    
     async function signURL(path: string) {
         const token = await issueSignedToken({
         pathname: path,
         operations: ['get'],
         validUntil: Date.now() + 60 * 60 * 1000,
+        token: process.env.BLOB_READ_WRITE_TOKEN
         });
 
         // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
