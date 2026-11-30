@@ -67,8 +67,9 @@ function createImages(urlList: string[], category: ImageCategory){
         div.className = "show-lightbox"
         const img = document.createElement("img")
         img.className = "art"
-        img.style.width = "200px"
-        img.style.height = "200px"
+        img.style.width = "max-content"
+        img.style.height = "max-content"
+        img.style.maxWidth = "500px"
         div.append(img)
         div.append(document.createElement("br"))
         const span = document.createElement("span")
