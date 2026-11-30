@@ -4,6 +4,15 @@ var path = "art/digital/" + fileName;
 if (!document.URL.includes("portfolio-website/")){
    path = "/" + path
 }
+const ws = new WebSocket(window.location.host)
+
+ws.addEventListener("message", (event) => {
+    let msg: ArtURLS = JSON.parse(event.data)
+    console.log(msg.digital)
+    console.log(msg.penAndInk)
+    console.log(msg.pixel)
+})
+
 const img = <HTMLImageElement>document.getElementById("img")
 img.setAttribute("src", path)
 img.style.width = "max-content"

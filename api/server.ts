@@ -4,13 +4,12 @@ import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
 
+class FileCategory{
+    "name": string
+    "files": string[]
+}
 class FileList{
-    "folders":[
-        {
-            "name": ""
-            "files": []
-        }
-    ]
+    folders: FileCategory[] = []
 }
 
 console.log("server file reached")
@@ -29,13 +28,7 @@ async function serveRes(url: string, subfolder: string = ""){
     }
     const foundTexture = new URL(ART_STORE_URL + filePath)
     console.log("url: ", foundTexture.toString())
-    const artFiles = Bun.file("/etc/secrets/art-filenames.json");
-    const fileList = await artFiles.text()
-    const digitalFiles: FileList = JSON.parse(fileList)
-    console.log(digitalFiles)
-    for (let i of digitalFiles.folders){
-        console.log(i.name)
-    }
+    
     // const token = process.env.BLOB_READ_WRITE_TOKEN;
     // const options = {
     //     headers: {
@@ -65,6 +58,52 @@ async function serveRes(url: string, subfolder: string = ""){
 
 }
 
+async function serveAll() {
+    const artFiles = Bun.file("/etc/secrets/art-filenames.json");
+    const fileList: FileList = JSON.parse(await artFiles.text())
+    const digitalFiles = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.files
+    const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
+    const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
+    const digitalURLs: string[] = []
+    const penAndInkURLs: string[] = []
+    const pixelURLs: string[] = []
+
+    async function signURL(path: string) {
+        const token = await issueSignedToken({
+        pathname: path,
+        operations: ['get'],
+        validUntil: Date.now() + 60 * 60 * 1000,
+        });
+
+        // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
+        const { presignedUrl } = await presignUrl(token, {
+        operation: 'get',
+        pathname: path,
+        access: 'private',
+        validUntil: Date.now() + 5 * 60 * 1000,
+        });
+
+        return presignedUrl;
+    }
+
+    //let res = new Response();
+    for (let i of digitalFiles){
+        digitalURLs.push(await signURL(i))
+        //res = await fetch(presignedUrl);
+    }
+    for (let i of penAndInkFiles){
+        penAndInkURLs.push(await signURL(i))
+    }
+    for (let i of pixelFiles){
+        pixelURLs.push(await signURL(i))
+    }
+    
+    return new ArtURLS(digitalURLs, penAndInkURLs, pixelURLs);
+}
+
+class Client {
+    recievedArt: boolean = false
+}
 
 const server = Bun.serve({
     port: PORT,
@@ -76,12 +115,25 @@ const server = Bun.serve({
         "/art.html": art,
         "/about.html": about,
         "/favicon.ico": Bun.file("./favicon.ico"),
-        "/art/digital/*": ({url}) => {return serveRes(url, "digital")},
-        "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
-        "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
+        // "/art/digital/*": ({url}) => {return serveRes(url, "digital")},
+        // "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
+        // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
+        //"/art/*": () => serveAll()
     },
-    fetch(req){
+    fetch(req, server){
+        if (req.url.includes("/art/") && server.upgrade(req, { data: {recievedArt: false} })) {
+            return; // do not return a Response
+        }
         console.log(req.url)
         return new Response("no route assigned for this url", {status: 420})
+    },
+    websocket: {
+        data: {} as Client,
+        async open(ws) {
+            if (!ws.data.recievedArt) {
+                ws.send(JSON.stringify(await serveAll()))
+                ws.data.recievedArt = true
+            }
+        }
     }
 })
