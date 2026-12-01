@@ -71,6 +71,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         img.style.width = "max-content"
         img.style.height = "max-content"
         img.style.maxHeight = "400px"
+        img.style.maxWidth = "400px"
         div.append(img)
         div.append(document.createElement("br"))
         const span = document.createElement("span")
