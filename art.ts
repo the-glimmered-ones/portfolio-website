@@ -74,6 +74,8 @@ async function createImages(urlList: string[], category: ImageCategory){
         div.append(span)
         destination.append(div)
         img.src = url
-        destination.style.overflow = "inherit"
+        if (destination.classList.contains("active")){
+            destination.style.overflow = "inherit"
+        }
     }
 }
