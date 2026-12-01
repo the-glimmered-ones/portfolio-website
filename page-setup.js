@@ -11,7 +11,8 @@ document.body.innerHTML =
     <a href="code.html" id="code"><h2>Code</h2></a>
     <a href="art.html" id="art"><h2>Art</h2></a>
     <a href="about.html" id="about"><h2>Who Am I?</h2></a>
-</nav>`
+</nav>
+<button id="scrollToTop">^</button>`
 + document.body.innerHTML
 
 const HOST_WEBSITE = "onrender.com/"
