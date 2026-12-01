@@ -60,9 +60,6 @@ async function createImages(urlList: string[], category: ImageCategory){
 
     for (let url of urlList){
         if (!destination) {return}
-        // destination.innerHTML += `<div class="show-lightbox">
-        //     <img id="img" style="width: 200px; height: 200px;"><br>
-        //     <span>Description</span></div>`
         const div = document.createElement("div")
         div.className = "show-lightbox"
         const img = document.createElement("img")
@@ -76,7 +73,6 @@ async function createImages(urlList: string[], category: ImageCategory){
         span.textContent = "Description"
         div.append(span)
         destination.append(div)
-        console.log(url)
         img.src = url
     }
 }
