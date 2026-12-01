@@ -31,10 +31,8 @@ for (let i = 0; i < coll.length; i++) {
     var content = <HTMLElement>this.nextElementSibling;
     if (content.style.maxHeight){
       content.style.maxHeight = "";
-      content.style.overflow = "hidden"
     } else {
       content.style.maxHeight = "max-content";
-      content.style.overflow = "inherit"
     }
   });
 }
