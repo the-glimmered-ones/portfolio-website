@@ -76,8 +76,3 @@ async function createImages(urlList: string[], category: ImageCategory){
         img.src = url
     }
 }
-
-const scrollToTop = <HTMLButtonElement>document.getElementById("scrollToTop")
-scrollToTop.addEventListener("click", () => {
-    window.scrollTo(0,0)
-})

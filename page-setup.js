@@ -31,3 +31,8 @@ addEventListener("load", () => {
     btn.style.color = "rgb(50, 224, 50)";
     btn.style.backgroundColor = "black";
 })
+
+const scrollToTop = document.getElementById("scrollToTop")
+scrollToTop.addEventListener("click", () => {
+    window.scrollTo(0,0)
+})
