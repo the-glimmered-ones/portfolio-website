@@ -44,14 +44,18 @@ const enum ImageCategory{
 }
 async function createImages(urlList: string[], category: ImageCategory){
     let destination;
+    let source;
     switch (category){
         case ImageCategory.DIGITAL:
+            source = document.getElementById("digital-toggle")
             destination = document.getElementById("digital-content")
             break
         case ImageCategory.PEN_AND_INK:
+            source = document.getElementById("pen-and-ink-toggle")
             destination = document.getElementById("pen-and-ink-content")
             break
         case ImageCategory.PIXEL:
+            source = document.getElementById("pixel-toggle")
             destination = document.getElementById("pixel-content")
             break
         default:
@@ -74,7 +78,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         div.append(span)
         destination.append(div)
         img.src = url
-        if (destination.classList.contains("active")){
+        if ((<HTMLElement>source).classList.contains("active")){
             destination.style.overflow = "inherit"
         }
     }
