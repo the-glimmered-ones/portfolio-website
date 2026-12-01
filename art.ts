@@ -78,6 +78,8 @@ async function createImages(urlList: string[], category: ImageCategory){
         span.textContent = "Description"
         div.append(span)
         destination.append(div)
+        div.style.paddingTop = "5px"
+        div.style.paddingBottom = "5px"
         img.src = url
     }
 }
