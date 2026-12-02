@@ -1,4 +1,4 @@
-import { ArtURLs } from "./consts";
+import { ArtURLs, ServerPacket, ServerPacketType } from "./consts";
 
 // var ART_STORE_URL = "https://y1srumwmhlmocc73.private.blob.vercel-storage.com/";
 var fileName = ""
@@ -8,13 +8,23 @@ if (!document.URL.includes("portfolio-website/")){
     path = "/" + path
     ws = new WebSocket("/art/")
     ws.addEventListener("message", (event) => {
-        let msg: ArtURLs = JSON.parse(event.data)
-        // console.log(msg.digital)
-        // console.log(msg.penAndInk)
-        // console.log(msg.pixel)
-        createImages(msg.digital, ImageCategory.DIGITAL)
-        createImages(msg.penAndInk, ImageCategory.PEN_AND_INK)
-        createImages(msg.pixel, ImageCategory.PIXEL)
+        let msg: ServerPacket = JSON.parse(event.data)
+        let data: any = msg.data
+        switch (msg.type){
+            case ServerPacketType.ART_FILES:
+                data = <ArtURLs> msg.data
+                createImages(data.digital, ImageCategory.DIGITAL)
+                createImages(data.penAndInk, ImageCategory.PEN_AND_INK)
+                createImages(data.pixel, ImageCategory.PIXEL)
+                break
+            case ServerPacketType.DESCRIPTIONS:
+                data = <Array<string>>msg.data
+                addDescriptions(data, ImageCategory.DIGITAL)
+                //TODO add desc for other categories
+                break
+        }
+
+        
     })
 }
 
@@ -63,7 +73,7 @@ async function createImages(urlList: string[], category: ImageCategory){
             destination = document.getElementById("pixel-content")
             break
         default:
-            throw new Error("bad category")
+            throw new Error("bad image category")
     }
 
     for (let url of urlList){
@@ -80,10 +90,35 @@ async function createImages(urlList: string[], category: ImageCategory){
         div.append(document.createElement("br"))
         const span = document.createElement("span")
         span.textContent = "Description"
+        span.className = "image-description"
         div.append(span)
         destination.append(div)
         div.style.paddingTop = "5px"
         div.style.paddingBottom = "5px"
         img.src = url
+    }
+}
+
+function addDescriptions(list: string[], category: ImageCategory){
+    let id: string = ""
+    switch(category){
+        case ImageCategory.DIGITAL:
+            id = "digital-content"
+            break
+        case ImageCategory.PEN_AND_INK:
+            id = "pen-and-ink-content"
+            break
+        case ImageCategory.PIXEL:
+            id = "pixel-content"
+            break
+        default:
+            throw new Error("bad description category")
+    }
+    const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} > .image-description`)
+    if (list.length != descList.length){
+        throw new Error("desc / element length mismatch")
+    }
+    for (let i = 0; i < descList.length; i++){
+        descList[i].textContent = list[i]
     }
 }

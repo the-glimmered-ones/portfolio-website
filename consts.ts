@@ -12,8 +12,24 @@ export class ArtURLs {
 export class FileCategory{
     "name": string
     "files": string[]
+    "descriptions": string[]
 }
 
 export class FileList{
     folders: FileCategory[] = []
+}
+
+export enum ServerPacketType {
+    NONE,
+    ART_FILES,
+    DESCRIPTIONS
+}
+
+export class ServerPacket {
+    type: ServerPacketType = ServerPacketType.NONE
+    data: any
+    constructor(type: ServerPacketType, data: any){
+        this.type = type
+        this.data = data
+    }
 }

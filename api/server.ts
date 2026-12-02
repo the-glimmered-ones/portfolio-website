@@ -3,7 +3,7 @@ import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
-import { FileList, ArtURLs, FileCategory } from "../consts";
+import { FileList, ArtURLs, ServerPacket, ServerPacketType } from "../consts";
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
@@ -51,12 +51,7 @@ console.log(PORT)
 
 // }
 
-async function serveAll() {
-    const artFiles = Bun.file("/etc/secrets/art-filenames.json");
-    const fileList: FileList = JSON.parse(await artFiles.text())
-    const digitalFiles = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.files
-    const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
-    const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
+async function serveAll(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[]) {
     const digitalURLs: string[] = []
     const penAndInkURLs: string[] = []
     const pixelURLs: string[] = []
@@ -133,7 +128,15 @@ const server = Bun.serve({
         async open(ws) {
             //console.log(ws.remoteAddress, " connected")
             if (!ws.data.recievedArt) {
-                ws.send(JSON.stringify(await serveAll()))
+                const artFiles = Bun.file("/etc/secrets/art-filenames.json");
+                const fileList: FileList = JSON.parse(await artFiles.text())
+                const digitalFiles = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.files
+                const digitalDescriptions = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.descriptions
+                const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
+                const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
+
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles))))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, digitalDescriptions)))
                 ws.data.recievedArt = true
             }
         }
