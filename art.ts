@@ -116,7 +116,7 @@ function addDescriptions(list: string[], category: ImageCategory){
     }
     const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} > .image-description`)
     if (list.length != descList.length){
-        throw new Error("desc / element length mismatch")
+        throw new Error(`desc / element length mismatch: ${descList.length} vs ${list.length}`)
     }
     for (let i = 0; i < descList.length; i++){
         descList[i].textContent = list[i]
