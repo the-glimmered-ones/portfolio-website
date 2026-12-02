@@ -133,11 +133,17 @@ const server = Bun.serve({
                 const digital = <FileCategory>fileList.folders.find(({name}) => name == "digital")
                 const digitalFiles = digital.files
                 const digitalDescriptions = digital.descriptions
-                const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
-                const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
-                console.log(digitalDescriptions)
+                const penAndInk = <FileCategory>fileList.folders.find(({name}) => name == "pen-and-ink")
+                const penAndInkFiles = penAndInk.files
+                const penAndInkDescriptions = penAndInk.descriptions
+                const pixel = <FileCategory>fileList.folders.find(({name}) => name == "pixel")
+                const pixelFiles = pixel.files
+                const pixelDescriptions = pixel.descriptions
+
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles))))
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, digitalDescriptions)))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, penAndInkDescriptions)))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, pixelDescriptions)))
                 ws.data.recievedArt = true
             }
         }
