@@ -9,7 +9,7 @@ if (!document.URL.includes("portfolio-website/")){
     ws = new WebSocket("/art/")
     ws.addEventListener("message", (event) => {
         let msg: ServerPacket = JSON.parse(event.data)
-        let data: any = msg.data
+        let data: any
         switch (msg.type){
             case ServerPacketType.ART_FILES:
                 data = <ArtURLs> msg.data
@@ -18,8 +18,8 @@ if (!document.URL.includes("portfolio-website/")){
                 createImages(data.pixel, ImageCategory.PIXEL)
                 break
             case ServerPacketType.DESCRIPTIONS:
-                data = <Array<string>>msg.data
-                addDescriptions(data, ImageCategory.DIGITAL)
+                //data = 
+                addDescriptions(<string[]> msg.data, ImageCategory.DIGITAL)
                 //TODO add desc for other categories
                 break
         }
