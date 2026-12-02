@@ -37,8 +37,6 @@
                 color: rgb(50, 224, 50);
                 text-decoration: underline
             }
-
-            /* Style the collapsible content. Note: hidden by default */
             .content {
                 padding: 0 18px;
                 background-color: black;
@@ -47,6 +45,22 @@
                 overflow: hidden;
                 height: fit-content;
                 width: fit-content;
+            }
+            .sectionDescription {
+                margin: 15px;
+                display: flex;
+                .descriptionQuote {
+                    font-size: xx-large;
+                    font-family: "Times New Roman", serif
+                }
+                .descriptionContent {
+                    background-color: #202020;
+                    color: white;
+                    font-style: normal;
+                    display: block;
+                    padding: 10px;
+                    font-size: 15px;
+                }
             }
         </style>
     </head>
@@ -61,7 +75,14 @@
                 <span style="color:white;font-style: normal;font-size: 14px;padding: 7px 15px;">Hi this describes what i think about art and why i make it</span>
                 <button class="collapsible" id="digital-toggle" style="width:100%">Digital</button>
                 <div class="content" id="digital-content">
-                    <span>hi stuff goes here</span>
+                    <div class="sectionDescription">
+                        <span class="descriptionQuote">“</span>
+                        <span class="descriptionContent">
+                            I started making digital art in middle school, with a Kindle Fire tablet and my finger. It was agonizingly slow, but technology allowed me to express my feelings in a way I'd never experienced before. I eventually got tired of the pace of the process, and moved back to pencil and page, where I had much more control and precision over my strokes.
+                        </span>
+                        <span class="descriptionQuote" style="align-self: end;">”</span>
+                    </div>
+                    <hr>
                 </div>
                 <button class="collapsible" id="pixel-toggle" style="width:100%">Pixel</button>
                 <div class="content" id="pixel-content">
