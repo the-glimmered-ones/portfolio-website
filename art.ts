@@ -114,7 +114,7 @@ function addDescriptions(list: string[], category: ImageCategory){
         default:
             throw new Error("bad description category")
     }
-    const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} > .image-description`)
+    const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} .image-description`)
     if (list.length != descList.length){
         throw new Error(`desc / element length mismatch: ${descList.length} vs ${list.length}`)
     }
