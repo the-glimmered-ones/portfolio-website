@@ -18,9 +18,10 @@ if (!document.URL.includes("portfolio-website/")){
                 createImages(data.pixel, ImageCategory.PIXEL)
                 break
             case ServerPacketType.DESCRIPTIONS:
-                //data = 
-                addDescriptions(<string[]> msg.data, ImageCategory.DIGITAL)
-                //TODO add desc for other categories
+                data = <ArtURLs> msg.data
+                addDescriptions(data.digital, ImageCategory.DIGITAL)
+                addDescriptions(data.penAndInk, ImageCategory.PEN_AND_INK)
+                addDescriptions(data.pixel, ImageCategory.PIXEL)
                 break
         }
 
@@ -116,7 +117,7 @@ function addDescriptions(list: string[], category: ImageCategory){
     }
     const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} .image-description`)
     if (list.length != descList.length){
-        throw new Error(`desc / element length mismatch: ${descList.length} vs ${list.length}`)
+        throw new Error(`element / desc length mismatch: ${descList.length} vs ${list.length}`)
     }
     for (let i = 0; i < descList.length; i++){
         descList[i].textContent = list[i]

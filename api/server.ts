@@ -141,9 +141,8 @@ const server = Bun.serve({
                 const pixelDescriptions = pixel.descriptions
 
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles))))
-                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, digitalDescriptions)))
-                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, penAndInkDescriptions)))
-                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, pixelDescriptions)))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, new ArtURLs(digitalDescriptions, penAndInkDescriptions, pixelDescriptions))))
+
                 ws.data.recievedArt = true
             }
         }
