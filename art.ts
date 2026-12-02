@@ -31,8 +31,12 @@ for (let i = 0; i < coll.length; i++) {
     var content = <HTMLElement>this.nextElementSibling;
     if (content.style.maxHeight){
       content.style.maxHeight = "";
+      content.style.paddingTop = "0";
+      content.style.paddingBottom = "0";
     } else {
       content.style.maxHeight = "max-content";
+      content.style.paddingTop = "5px";
+      content.style.paddingBottom = "5px";
     }
   });
 }
