@@ -3,7 +3,7 @@ import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
-import { FileList, ArtURLs, ServerPacket, ServerPacketType } from "../consts";
+import { FileList, ArtURLs, ServerPacket, ServerPacketType, FileCategory } from "../consts";
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
@@ -130,11 +130,12 @@ const server = Bun.serve({
             if (!ws.data.recievedArt) {
                 const artFiles = Bun.file("/etc/secrets/art-filenames.json");
                 const fileList: FileList = JSON.parse(await artFiles.text())
-                const digitalFiles = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.files
-                const digitalDescriptions = <Array<string>>fileList.folders.find(({name}) => name == "digital")?.descriptions
+                const digital = <FileCategory>fileList.folders.find(({name}) => name == "digital")
+                const digitalFiles = digital.files
+                const digitalDescriptions = digital.descriptions
                 const penAndInkFiles = <Array<string>>fileList.folders.find(({name}) => name == "pen-and-ink")?.files
                 const pixelFiles = <Array<string>>fileList.folders.find(({name}) => name == "pixel")?.files
-
+                console.log(digitalDescriptions)
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles))))
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, digitalDescriptions)))
                 ws.data.recievedArt = true
