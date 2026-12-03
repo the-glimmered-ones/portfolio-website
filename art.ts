@@ -16,12 +16,14 @@ if (!document.URL.includes("portfolio-website/")){
                 createImages(data.digital, ImageCategory.DIGITAL)
                 createImages(data.penAndInk, ImageCategory.PEN_AND_INK)
                 createImages(data.pixel, ImageCategory.PIXEL)
+                createImages(data.photoshop, ImageCategory.PHOTOSHOP)
                 break
             case ServerPacketType.DESCRIPTIONS:
                 data = <ArtURLs> msg.data
                 addDescriptions(data.digital, ImageCategory.DIGITAL)
                 addDescriptions(data.penAndInk, ImageCategory.PEN_AND_INK)
                 addDescriptions(data.pixel, ImageCategory.PIXEL)
+                addDescriptions(data.photoshop, ImageCategory.PHOTOSHOP)
                 break
         }
 
