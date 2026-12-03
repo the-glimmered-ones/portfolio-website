@@ -51,10 +51,11 @@ console.log(PORT)
 
 // }
 
-async function serveAll(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[]) {
+async function serveAll(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[], photoshopFiles: string[]) {
     const digitalURLs: string[] = []
     const penAndInkURLs: string[] = []
     const pixelURLs: string[] = []
+    const photoshopURLs: string[] = []
 
     async function signURL(path: string, subfolder: string) {
         let filePath = subfolder + "/" + path
@@ -93,8 +94,11 @@ async function serveAll(digitalFiles: string[], penAndInkFiles: string[], pixelF
     for (let path of pixelFiles){
         pixelURLs.push(await signURL(path, "pixel"))
     }
+    for (let path of photoshopFiles){
+        photoshopURLs.push(await signURL(path, "photoshop"))
+    }
     
-    return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs);
+    return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs, photoshopURLs);
 }
 
 class Client {
@@ -139,9 +143,12 @@ const server = Bun.serve({
                 const pixel = <FileCategory>fileList.folders.find(({name}) => name == "pixel")
                 const pixelFiles = pixel.files
                 const pixelDescriptions = pixel.descriptions
+                const photoshop = <FileCategory>fileList.folders.find(({name}) => name == "photoshop")
+                const photoshopFiles = photoshop.files
+                const photoshopDescriptions = photoshop.descriptions
 
-                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles))))
-                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, new ArtURLs(digitalDescriptions, penAndInkDescriptions, pixelDescriptions))))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, new ArtURLs(digitalDescriptions, penAndInkDescriptions, pixelDescriptions, photoshopDescriptions))))
 
                 ws.data.recievedArt = true
             }

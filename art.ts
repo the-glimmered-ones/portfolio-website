@@ -55,7 +55,8 @@ for (let i = 0; i < coll.length; i++) {
 const enum ImageCategory{
     DIGITAL,
     PEN_AND_INK,
-    PIXEL
+    PIXEL,
+    PHOTOSHOP
 }
 async function createImages(urlList: string[], category: ImageCategory){
     let destination;
@@ -72,6 +73,10 @@ async function createImages(urlList: string[], category: ImageCategory){
         case ImageCategory.PIXEL:
             source = document.getElementById("pixel-toggle")
             destination = document.getElementById("pixel-content")
+            break
+        case ImageCategory.PHOTOSHOP:
+            source = document.getElementById("photoshop-toggle")
+            destination = document.getElementById("photoshop-content")
             break
         default:
             throw new Error("bad image category")
@@ -111,6 +116,9 @@ function addDescriptions(list: string[], category: ImageCategory){
             break
         case ImageCategory.PIXEL:
             id = "pixel-content"
+            break
+        case ImageCategory.PHOTOSHOP:
+            id = "photoshop-content"
             break
         default:
             throw new Error("bad description category")

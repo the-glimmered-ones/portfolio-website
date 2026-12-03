@@ -2,10 +2,12 @@ export class ArtURLs {
     digital: string[] = []
     penAndInk: string[] = []
     pixel: string[] = []
-    constructor(digital: string[], penAndInk: string[], pixel: string[]){
+    photoshop: string[] = []
+    constructor(digital: string[], penAndInk: string[], pixel: string[], photoshop: string[]){
         this.digital = digital
         this.penAndInk = penAndInk
         this.pixel = pixel
+        this.photoshop = photoshop
     }
 }
 
