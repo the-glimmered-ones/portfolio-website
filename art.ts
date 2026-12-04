@@ -99,6 +99,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         div.style.paddingBottom = "5px"
         img.src = url
     }
+    addModalListeners
 }
 
 function addDescriptions(list: string[], category: ImageCategory){
@@ -128,9 +129,13 @@ function addDescriptions(list: string[], category: ImageCategory){
     }
 }
 
-const modals = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("show-modal")
-for (let i of modals){
-    i.addEventListener("click", () => { showModal.call(i) })
+
+let modals: HTMLCollectionOf<HTMLElement>
+function addModalListeners() {
+    modals = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("show-modal")
+    for (let i of modals){
+        i.addEventListener("click", () => { showModal.call(i) })
+    }
 }
 
 var activeImageSource: string
