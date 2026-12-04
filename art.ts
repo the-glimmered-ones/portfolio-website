@@ -254,10 +254,15 @@ document.addEventListener("keydown", (event) => {
 const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
 const modalDisplayCategories = <HTMLCollectionOf<HTMLSpanElement>>document.getElementsByClassName("modalCategory")
 function updateModal(newIndex: number = -1){
+    const categoryImgs = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${getElementIdFromImageCategory(modalCategory.category)} .show-modal`)
+    modalCategory.length = categoryImgs.length
     if (newIndex >= 0 && newIndex <= modals.length - 1){
         modalCategory.imageSource = (<HTMLImageElement>modals[newIndex].firstChild).src
         modalCategory.description = (<HTMLSpanElement>modals[newIndex].lastChild).textContent
         modalCategory.index = newIndex
+    }
+    else{
+
     }
 
     for (let i = 0; i < modalDisplayCategories.length; i++){
@@ -266,7 +271,6 @@ function updateModal(newIndex: number = -1){
     }
 
     let categoryIndex: number = 0
-    const categoryImgs = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${getElementIdFromImageCategory(modalCategory.category)} .show-modal`)
     for (let i = 0; i < categoryImgs.length; i++){
         if ((<HTMLSpanElement>categoryImgs[i].lastChild).textContent == modalCategory.description){
             categoryIndex = i + 1
