@@ -221,7 +221,6 @@ const modalCaption = (<HTMLSpanElement>document.getElementById("modal-caption"))
 function showModal(this: HTMLElement) {
     modal.style.display = "flex"
     let activeImageCaption = (<HTMLSpanElement>this.lastChild);
-    console.log((<HTMLDivElement>activeImageCaption.parentNode).parentNode)
     let activeCategoryId = (<HTMLDivElement>(<HTMLDivElement>activeImageCaption.parentNode).parentNode).id
     modalCategory.category = getImageCategoryFromElementId(activeCategoryId) 
     modalCategory.length = getLengthOfImageCategory(getImageCategoryFromElementId(activeCategoryId))
@@ -239,7 +238,7 @@ modal.addEventListener("click", () => {
     updateModal()
 }, {"capture":true})
 
-document.addEventListener("keydown", (event) => {
+modal.addEventListener("keydown", (event) => {
     const key = event.key
     switch (key){
         case "ArrowLeft":
@@ -248,8 +247,12 @@ document.addEventListener("keydown", (event) => {
         case "ArrowRight":
             ( modalCategory.index != -1 ? updateModal(modalCategory.index + 1) : 0 )
             break
+        case "ArrowUp":
+            break
+        case "ArrowDown":
+            break
     }
-})
+}, {"capture": true})
 
 const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
 const modalDisplayCategories = <HTMLCollectionOf<HTMLSpanElement>>document.getElementsByClassName("modalCategory")
