@@ -31,12 +31,6 @@ if (!document.URL.includes("portfolio-website/")){
     })
 }
 
-// const img = <HTMLElement>document.getElementById("img")
-// img.setAttribute("src", path)
-// img.style.width = "max-content"
-// img.style.height = "max-content"
-// img.style.maxWidth = "500px"
-
 const coll: HTMLCollectionOf<HTMLElement> = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("collapsible");
 for (let i = 0; i < coll.length; i++) {
   coll[i].addEventListener("click", function() {
@@ -87,9 +81,9 @@ async function createImages(urlList: string[], category: ImageCategory){
     for (let url of urlList){
         if (!destination) {return}
         const div = document.createElement("div")
-        div.className = "show-lightbox"
+        div.className = "show-modal"
         const img = document.createElement("img")
-        img.className = "art"
+        img.className = "unselectable"
         img.style.width = "max-content"
         img.style.height = "max-content"
         img.style.maxHeight = "400px"
@@ -132,4 +126,33 @@ function addDescriptions(list: string[], category: ImageCategory){
     for (let i = 0; i < descList.length; i++){
         descList[i].textContent = list[i]
     }
+}
+
+const modals = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("show-modal")
+for (let i of modals){
+    i.addEventListener("click", () => { showModal.call(i) })
+}
+
+var activeImageSource: string
+var activeImageDescription: string
+const modal = (<HTMLDivElement>document.getElementById("modal"))
+const modalImage = (<HTMLImageElement>document.getElementById("modal-img"))
+const modalCaption = (<HTMLSpanElement>document.getElementById("modal-caption"))
+function showModal(this: HTMLElement) {
+    modal.style.display = "flex"
+    activeImageSource = (<HTMLImageElement>this.firstChild).src;
+    activeImageDescription = (<HTMLImageElement>this.lastChild).textContent;
+    updateModal()
+}
+
+modal.addEventListener("click", () => {
+    modal.style.display = "none"
+    activeImageSource = ""
+    activeImageDescription = ""
+    updateModal()
+})
+
+function updateModal(){
+    modalImage.src = activeImageSource;
+    modalCaption.textContent = activeImageDescription;
 }
