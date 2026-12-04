@@ -1,4 +1,4 @@
-import { ArtURLs, ServerPacket, ServerPacketType } from "./consts";
+import { ArtURLs, FileCategory, ServerPacket, ServerPacketType } from "./consts";
 
 // var ART_STORE_URL = "https://y1srumwmhlmocc73.private.blob.vercel-storage.com/";
 var fileName = ""
@@ -54,6 +54,10 @@ const enum ImageCategory{
     PIXEL,
     PHOTOSHOP
 }
+let digitalLength: number = 0
+let penAndInkLength: number = 0
+let pixelLength: number = 0
+let photoshopLength: number = 0
 async function createImages(urlList: string[], category: ImageCategory){
     let destination;
     let source;
@@ -61,22 +65,28 @@ async function createImages(urlList: string[], category: ImageCategory){
         case ImageCategory.DIGITAL:
             source = document.getElementById("digital-toggle")
             destination = document.getElementById("digital-content")
+            digitalLength = urlList.length
             break
         case ImageCategory.PEN_AND_INK:
             source = document.getElementById("pen-and-ink-toggle")
             destination = document.getElementById("pen-and-ink-content")
+            penAndInkLength = urlList.length
             break
         case ImageCategory.PIXEL:
             source = document.getElementById("pixel-toggle")
             destination = document.getElementById("pixel-content")
+            pixelLength = urlList.length
             break
         case ImageCategory.PHOTOSHOP:
             source = document.getElementById("photoshop-toggle")
             destination = document.getElementById("photoshop-content")
+            photoshopLength = urlList.length
             break
         default:
-            throw new Error("bad image category")
+            throw new Error("bad image category for images")
     }
+
+    
 
     for (let url of urlList){
         if (!destination) {return}
@@ -103,8 +113,19 @@ async function createImages(urlList: string[], category: ImageCategory){
 }
 
 function addDescriptions(list: string[], category: ImageCategory){
+    let id: string = getElementIdFromImageCategory(category)
+    const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} .image-description`)
+    if (list.length != descList.length){
+        throw new Error(`element / desc length mismatch: ${descList.length} vs ${list.length}`)
+    }
+    for (let i = 0; i < descList.length; i++){
+        descList[i].textContent = list[i]
+    }
+}
+
+function getElementIdFromImageCategory(cat: ImageCategory): string {
     let id: string = ""
-    switch(category){
+    switch(cat){
         case ImageCategory.DIGITAL:
             id = "digital-content"
             break
@@ -120,44 +141,136 @@ function addDescriptions(list: string[], category: ImageCategory){
         default:
             throw new Error("bad description category")
     }
-    const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} .image-description`)
-    if (list.length != descList.length){
-        throw new Error(`element / desc length mismatch: ${descList.length} vs ${list.length}`)
+    return id
+}
+
+function getImageCategoryFromElementId(id: string): ImageCategory {
+    let cat: ImageCategory
+    switch(id){
+        case "digital-content":
+            cat = ImageCategory.DIGITAL
+            break
+        case "pen-and-ink-content":
+            cat = ImageCategory.PEN_AND_INK
+            break
+        case "pixel-content":
+            cat = ImageCategory.PIXEL
+            break
+        case "photoshop-content":
+            cat = ImageCategory.PHOTOSHOP
+            break
+        default:
+            throw new Error(`bad id given: ${id}`,)
     }
-    for (let i = 0; i < descList.length; i++){
-        descList[i].textContent = list[i]
+    return cat
+}
+
+function getLengthOfImageCategory(cat: ImageCategory): number{
+    let len: number = 0
+    switch(cat){
+        case ImageCategory.DIGITAL:
+            len = digitalLength
+            break
+        case ImageCategory.PEN_AND_INK:
+            len = penAndInkLength
+            break
+        case ImageCategory.PIXEL:
+            len = pixelLength
+            break
+        case ImageCategory.PHOTOSHOP:
+            len = photoshopLength
+            break
+        default:
+            throw new Error("bad image category for length")
+    }
+    return len
+}
+
+class ActiveCategory{
+    category: ImageCategory = ImageCategory.DIGITAL
+    length: number = 0
+    index: number = -1
+    imageSource: string = ""
+    description: string = ""
+    constructor(category: ImageCategory, length: number, imageSource: string, description: string, index: number){
+        this.category = category
+        this.length = length
+        this.index = index
+        this.imageSource = imageSource
+        this.description = description
     }
 }
 
+let modalCategory = new ActiveCategory(ImageCategory.DIGITAL, 0, "", "", -1)
+let modals: HTMLCollectionOf<HTMLElement> = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("show-modal")
 
-let modals: HTMLCollectionOf<HTMLElement>
+if (modals.length != 0){
+    addModalListeners()
+}
+
 function addModalListeners() {
     modals = <HTMLCollectionOf<HTMLElement>>document.getElementsByClassName("show-modal")
-    for (let i of modals){
-        i.addEventListener("click", () => { showModal.call(i) })
+    for (let i = 0; i < modals.length; i++){
+        modals[i].addEventListener("click", () => { modalCategory.index = i; showModal.call(modals[i]) })
     }
 }
 
-var activeImageSource: string
-var activeImageDescription: string
 const modal = (<HTMLDivElement>document.getElementById("modal"))
 const modalImage = (<HTMLImageElement>document.getElementById("modal-img"))
 const modalCaption = (<HTMLSpanElement>document.getElementById("modal-caption"))
 function showModal(this: HTMLElement) {
     modal.style.display = "flex"
-    activeImageSource = (<HTMLImageElement>this.firstChild).src;
-    activeImageDescription = (<HTMLImageElement>this.lastChild).textContent;
+    let activeImageCaption = (<HTMLSpanElement>this.lastChild);
+    console.log((<HTMLDivElement>activeImageCaption.parentNode).parentNode)
+    let activeCategoryId = (<HTMLDivElement>(<HTMLDivElement>activeImageCaption.parentNode).parentNode).id
+    modalCategory.category = getImageCategoryFromElementId(activeCategoryId) 
+    modalCategory.length = getLengthOfImageCategory(getImageCategoryFromElementId(activeCategoryId))
+    modalCategory.imageSource = (<HTMLImageElement>this.firstChild).src
+    modalCategory.description = activeImageCaption.textContent
     updateModal()
 }
 
 modal.addEventListener("click", () => {
     modal.style.display = "none"
-    activeImageSource = ""
-    activeImageDescription = ""
+    modalCategory.index = -1
+    modalCategory.length = 0
+    modalCategory.imageSource = ""
+    modalCategory.description = ""
     updateModal()
 }, {"capture":true})
 
-function updateModal(){
-    modalImage.src = activeImageSource;
-    modalCaption.textContent = activeImageDescription;
+document.addEventListener("keydown", (event) => {
+    const key = event.key
+    switch (key){
+        case "ArrowLeft":
+            ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
+            break
+        case "ArrowRight":
+            ( modalCategory.index != -1 ? updateModal(modalCategory.index + 1) : 0 )
+            break
+    }
+})
+
+const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
+const modalDisplayCategories = <HTMLCollectionOf<HTMLSpanElement>>document.getElementsByClassName("modalCategory")
+function updateModal(newIndex: number = -1){
+    if (newIndex >= 0 && newIndex <= modals.length - 1){
+        modalCategory.imageSource = (<HTMLImageElement>modals[newIndex].firstChild).src
+        modalCategory.description = (<HTMLSpanElement>modals[newIndex].lastChild).textContent
+        modalCategory.index = newIndex
+    }
+
+    modalFileNumber.textContent = modalCategory.index.toString() + " / " + modalCategory.length
+    modalImage.src = modalCategory.imageSource;
+    modalCaption.textContent = modalCategory.description;
+
+    for (let i = 0; i < modalDisplayCategories.length; i++){
+        modalDisplayCategories[i].style.color = "white"
+        modalDisplayCategories[i].textContent.replace(">","")
+    }
+
+    const displayCategory = modalDisplayCategories[modalCategory.category.valueOf()]
+    displayCategory.style.color = "rgb(50, 224, 50)"
+    displayCategory.textContent = ">" + displayCategory.textContent
+
 }
