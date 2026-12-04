@@ -262,7 +262,7 @@ function updateModal(newIndex: number = -1){
 
     for (let i = 0; i < modalDisplayCategories.length; i++){
         modalDisplayCategories[i].style.color = "white"
-        modalDisplayCategories[i].textContent.replaceAll(">","")
+        modalDisplayCategories[i].textContent = modalDisplayCategories[i].textContent.replaceAll(">","")
     }
 
     let categoryIndex: number = 0
