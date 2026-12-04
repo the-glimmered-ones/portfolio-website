@@ -248,10 +248,12 @@ document.addEventListener("keydown", (event) => {
             ( modalCategory.index != -1 ? updateModal(modalCategory.index + 1) : 0 )
             break
         case "ArrowUp":
-            event.preventDefault()
+            event.preventDefault();
+            ( modalCategory.index != -1 ? updateModal(0) : -1 )
             break
         case "ArrowDown":
-            event.preventDefault()
+            event.preventDefault();
+            ( modalCategory.index != -1 ? updateModal(0) : modalCategory.length )
             break
     }
 })
