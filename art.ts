@@ -260,14 +260,22 @@ function updateModal(newIndex: number = -1){
         modalCategory.index = newIndex
     }
 
-    modalFileNumber.textContent = modalCategory.index.toString() + " / " + modalCategory.length
-    modalImage.src = modalCategory.imageSource;
-    modalCaption.textContent = modalCategory.description;
-
     for (let i = 0; i < modalDisplayCategories.length; i++){
         modalDisplayCategories[i].style.color = "white"
-        modalDisplayCategories[i].textContent.replace(">","")
+        modalDisplayCategories[i].textContent.replaceAll(">","")
     }
+
+    let categoryIndex: number = 0
+    const categoryImgs = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${getElementIdFromImageCategory(modalCategory.category)} .show-modal`)
+    for (let i = 0; i < categoryImgs.length; i++){
+        if ((<HTMLSpanElement>categoryImgs[i].lastChild).textContent == modalCategory.description){
+            categoryIndex = i
+        }
+    }
+    
+    modalFileNumber.textContent = categoryIndex + " / " + modalCategory.length
+    modalImage.src = modalCategory.imageSource;
+    modalCaption.textContent = modalCategory.description;
 
     const displayCategory = modalDisplayCategories[modalCategory.category.valueOf()]
     displayCategory.style.color = "rgb(50, 224, 50)"
