@@ -150,7 +150,7 @@ modal.addEventListener("click", () => {
     activeImageSource = ""
     activeImageDescription = ""
     updateModal()
-})
+}, {"capture":true})
 
 function updateModal(){
     modalImage.src = activeImageSource;
