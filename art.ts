@@ -50,8 +50,8 @@ for (let i = 0; i < coll.length; i++) {
 
 const enum ImageCategory{
     DIGITAL,
-    PEN_AND_INK,
     PIXEL,
+    PEN_AND_INK,
     PHOTOSHOP
 }
 let digitalLength: number = 0
@@ -269,7 +269,7 @@ function updateModal(newIndex: number = -1){
     const categoryImgs = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${getElementIdFromImageCategory(modalCategory.category)} .show-modal`)
     for (let i = 0; i < categoryImgs.length; i++){
         if ((<HTMLSpanElement>categoryImgs[i].lastChild).textContent == modalCategory.description){
-            categoryIndex = i
+            categoryIndex = i + 1
         }
     }
     
