@@ -238,7 +238,7 @@ modal.addEventListener("click", () => {
     updateModal()
 }, {"capture":true})
 
-modal.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
     const key = event.key
     switch (key){
         case "ArrowLeft":
@@ -248,11 +248,13 @@ modal.addEventListener("keydown", (event) => {
             ( modalCategory.index != -1 ? updateModal(modalCategory.index + 1) : 0 )
             break
         case "ArrowUp":
+            event.preventDefault()
             break
         case "ArrowDown":
+            event.preventDefault()
             break
     }
-}, {"capture": true})
+})
 
 const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
 const modalDisplayCategories = <HTMLCollectionOf<HTMLSpanElement>>document.getElementsByClassName("modalCategory")
