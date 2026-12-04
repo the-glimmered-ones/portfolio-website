@@ -99,7 +99,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         div.style.paddingBottom = "5px"
         img.src = url
     }
-    addModalListeners
+    addModalListeners()
 }
 
 function addDescriptions(list: string[], category: ImageCategory){
