@@ -303,7 +303,7 @@ modal.addEventListener("click", () => {
 
 document.addEventListener("keydown", (event) => {
     const key = event.key
-    console.log(modalCategory)
+    console.log()
     switch (key){
         case "ArrowLeft":
             ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
@@ -313,7 +313,10 @@ document.addEventListener("keydown", (event) => {
             break
         case "ArrowUp":
             event.preventDefault();
-            ( modalCategory.index != -1 ? updateModal(0) : 0 )
+            //( modalCategory.index != -1 ? updateModal(modalCategory.) : 0 )
+            if (modalCategory.index != -1){
+                updateModal(modalCategory.index + modalCategory.length - 1)
+            }
             break
         case "ArrowDown":
             event.preventDefault();
