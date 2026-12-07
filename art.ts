@@ -144,6 +144,7 @@ async function createImages(urlList: string[], category: ImageCategory){
             if (foundGif){
                 console.log("found gif")
                 createImageElement(div, foundGif.url)
+                foundGif.videoUrl = url
             }
             else {
                 div.append(video)
