@@ -140,7 +140,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         }
         else {
             if (url.includes("_THUMB")) {return}
-            
+
             const img = <HTMLImageElement>document.createElement("img")
             img.className = "unselectable"
             img.style.width = "max-content"
@@ -167,6 +167,12 @@ async function createImages(urlList: string[], category: ImageCategory){
 function addDescriptions(list: string[], category: ImageCategory){
     let id: string = getElementIdFromImageCategory(category)
     const descList = <NodeListOf<HTMLElement>>document.querySelectorAll(`#${id} .image-description`)
+    for (let i = list.length - 1; i >= 0; i--){
+        if (list[i] == ""){
+            list.splice(i, 1)
+            console.log("deleted empty desc")
+        }
+    }
     if (list.length != descList.length){
         throw new Error(`element / desc length mismatch: ${descList.length} vs ${list.length}`)
     }
