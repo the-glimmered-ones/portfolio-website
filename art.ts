@@ -313,11 +313,11 @@ document.addEventListener("keydown", (event) => {
             break
         case "ArrowUp":
             event.preventDefault();
-            ( modalCategory.index != -1 ? updateModal(modalCategory.index - modalCategory.length) : 0 )
+            ( modalCategory.index != -1 ? updateModal(0) : 0 )
             break
         case "ArrowDown":
             event.preventDefault();
-            ( modalCategory.index != -1 ? updateModal(modalCategory.index + modalCategory.length) : 0 )
+            ( modalCategory.index != -1 ? updateModal(0) : 0 )
             break
     }
 })
