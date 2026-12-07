@@ -315,6 +315,9 @@ document.addEventListener("keydown", (event) => {
             event.preventDefault();
             if (modalCategory.index != -1) {
                 let newIndex = modalCategory.index - modalCategory.length
+                if (newIndex < 0){
+                    newIndex = 0
+                }
                 console.log(newIndex)
                 updateModal(newIndex)
             }
@@ -324,7 +327,16 @@ document.addEventListener("keydown", (event) => {
             if (modalCategory.index != -1) {
                 let newIndex = modalCategory.index + modalCategory.length
                 console.log(newIndex)
-                updateModal(newIndex)
+                
+
+                const newItem = (<HTMLDivElement>document.getElementById(`#${getElementIdFromImageCategory(modalCategory.category+1)}`)).firstChild
+                for (let i = 0; i < modals.length; i++){
+                    if (modals[i].firstChild == newItem){
+                        console.log("match found")
+                        updateModal(newIndex)
+                        break
+                    }
+                }
             }
             break
     }
