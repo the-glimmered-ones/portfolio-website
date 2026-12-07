@@ -343,11 +343,7 @@ document.addEventListener("keydown", (event) => {
 })
 
 function getCategoryFirstElement(category: ImageCategory){
-    let id = ""
-    try {
-        id = getElementIdFromImageCategory(category)
-    } catch (error) {
-    }
+    let id = getElementIdFromImageCategory(category)
     const categorySection = <HTMLDivElement>document.getElementById(id)
     return <HTMLDivElement>categorySection.children[3]
 }
