@@ -329,10 +329,10 @@ document.addEventListener("keydown", (event) => {
                 console.log(newIndex)
                 
 
-                const newItem = (<HTMLDivElement>document.getElementById(`${getElementIdFromImageCategory(modalCategory.category+1)}`)).firstChild
+                const newItem = getCategoryFirstElement(modalCategory.category+1)
                 console.log(newItem, modals.length)
                 for (let i = 0; i < modals.length; i++){
-                    if (modals[i].firstChild == newItem){
+                    if (modals[i].getAttribute('name') == newItem.getAttribute('name')){
                         console.log("match found")
                         updateModal(newIndex)
                         break
@@ -342,6 +342,12 @@ document.addEventListener("keydown", (event) => {
             break
     }
 })
+
+function getCategoryFirstElement(category: ImageCategory){
+    const id = getElementIdFromImageCategory(category)
+    const categorySection = <HTMLDivElement>document.getElementById(id)
+    return <HTMLDivElement>categorySection.firstChild
+}
 
 const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
 const modalDisplayCategories = <HTMLCollectionOf<HTMLSpanElement>>document.getElementsByClassName("modalCategory")
