@@ -314,23 +314,22 @@ document.addEventListener("keydown", (event) => {
         case "ArrowUp":
             event.preventDefault();
             if (modalCategory.index != -1) {
-                let newIndex = modalCategory.index - modalCategory.length
-                if (newIndex < 0){
-                    newIndex = 0
+                let newIndex = 0;
+                const newItem = getCategoryFirstElement(modalCategory.category-1)
+                for (let i = 0; i < modals.length; i++){
+                    if (modals[i] == newItem){
+                        console.log("match found")
+                        updateModal(newIndex)
+                        break
+                    }
                 }
-                console.log(newIndex)
-                updateModal(newIndex)
             }
             break
         case "ArrowDown":
             event.preventDefault();
             if (modalCategory.index != -1) {
-                let newIndex = modalCategory.index + modalCategory.length
-                console.log(newIndex)
-                
-
+                let newIndex = 0;
                 const newItem = getCategoryFirstElement(modalCategory.category+1)
-                console.log(newItem, modals.length)
                 for (let i = 0; i < modals.length; i++){
                     if (modals[i] == newItem){
                         console.log("match found")
@@ -344,7 +343,11 @@ document.addEventListener("keydown", (event) => {
 })
 
 function getCategoryFirstElement(category: ImageCategory){
-    const id = getElementIdFromImageCategory(category)
+    let id = ""
+    try {
+        id = getElementIdFromImageCategory(category)
+    } catch (error) {
+    }
     const categorySection = <HTMLDivElement>document.getElementById(id)
     return <HTMLDivElement>categorySection.children[3]
 }
