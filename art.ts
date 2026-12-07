@@ -1,3 +1,4 @@
+import { file } from "bun";
 import { ArtURLs, FileCategory, ServerPacket, ServerPacketType } from "./consts";
 
 // var ART_STORE_URL = "https://y1srumwmhlmocc73.private.blob.vercel-storage.com/";
@@ -86,13 +87,27 @@ async function createImages(urlList: string[], category: ImageCategory){
             throw new Error("bad image category for images")
     }
 
-    
+    class Gif {
+        filename: string = ""
+        url: string = ""
+        constructor(filename: string, url: string){
+            this.filename = filename
+            this.url = url
+        }
+    }
+    let gifs: Gif[] = []
+    if (!destination) {return}
+    for (let url of urlList){
+        if (url.indexOf(".gif") != -1){
+            gifs.push(new Gif(url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")), url))
+        }
+    }
 
     for (let url of urlList){
-        if (!destination) {return}
         const div = document.createElement("div")
         div.className = "show-modal"
         if (url.includes(".mp4")){
+            const videoName = url.substring(url.lastIndexOf("/") + 1, url.indexOf(".mp4"))
             const video = <HTMLVideoElement>document.createElement("video")
             video.style.width = "max-content"
             video.style.height = "max-content"
@@ -104,14 +119,22 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.disablePictureInPicture = true
             video.loop = true
             video.tabIndex = -1
-            //video.setAttribute("controlsList", "nodownload noplaybackrate nofullscreen")
             video.oncontextmenu = () => {return false}
             video.addEventListener("focus", (e) => {
                 e.stopPropagation()
             })
-            //video.addEventListener("contextmenu", () => {return false;})
             div.append(video)
-            video.src = url
+            const foundGif = gifs.find(({filename}) => filename == videoName)
+            if (foundGif){
+                video.src = foundGif.url
+                const source = document.createElement("source")
+                source.src = url
+            }
+            else {
+                video.src = url //fallback if gif isnt found
+                //prevents loading video unless it's needed
+            }
+
         }
         else {
             const img = <HTMLImageElement>document.createElement("img")
@@ -314,6 +337,14 @@ function updateModal(newIndex: number = -1){
         modalVideo.src = modalCategory.imageSource;
         modalVideo.style.display = "inherit"
         modalImage.style.display = "none"
+    }
+    else if (modalCategory.imageSource.includes(".gif")){
+        const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
+        if (source){
+            modalVideo.src = source.src
+            modalVideo.style.display = "inherit"
+            modalImage.style.display = "none"
+        }
     }
     else {
         modalImage.src = modalCategory.imageSource;
