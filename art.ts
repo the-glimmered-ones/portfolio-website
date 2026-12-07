@@ -139,6 +139,8 @@ async function createImages(urlList: string[], category: ImageCategory){
 
         }
         else {
+            if (url.includes("_THUMB")) {return}
+            
             const img = <HTMLImageElement>document.createElement("img")
             img.className = "unselectable"
             img.style.width = "max-content"
