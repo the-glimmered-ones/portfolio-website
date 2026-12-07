@@ -49,6 +49,17 @@ for (let i = 0; i < coll.length; i++) {
   });
 }
 
+class ThumbGif {
+    filename: string = ""
+    url: string = ""
+    videoUrl: string = ""
+    constructor(filename: string, url: string){
+        this.filename = filename
+        this.url = url
+    }
+}
+let thumbGifs: ThumbGif[] = []
+
 const enum ImageCategory{
     DIGITAL,
     PIXEL,
@@ -87,21 +98,24 @@ async function createImages(urlList: string[], category: ImageCategory){
             throw new Error("bad image category for images")
     }
 
-    class Gif {
-        filename: string = ""
-        url: string = ""
-        constructor(filename: string, url: string){
-            this.filename = filename
-            this.url = url
-        }
-    }
-    let gifs: Gif[] = []
     if (!destination) {return}
     for (let url of urlList){
-        if (url.indexOf(".gif") != -1){
-            gifs.push(new Gif(url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")), url))
+        if (url.indexOf(".gif") != -1 && url.indexOf("_THUMB") != -1){
+            thumbGifs.push(new ThumbGif(url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")), url))
             console.log("gif: ", url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")))
         }
+    }
+
+    function createImageElement(parent: HTMLElement, source: string): HTMLImageElement{
+        const img = <HTMLImageElement>document.createElement("img")
+        img.className = "unselectable"
+        img.style.width = "max-content"
+        img.style.height = "max-content"
+        img.style.maxHeight = "400px"
+        img.style.maxWidth = "400px"
+        parent.append(img)
+        img.src = source
+        return img;
     }
 
     for (let url of urlList){
@@ -124,16 +138,15 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.addEventListener("focus", (e) => {
                 e.stopPropagation()
             })
-            div.append(video)
-            console.log(videoName, gifs)
-            const foundGif = gifs.find(({filename}) => filename.substring(0, filename.indexOf("_THUMB")) == videoName)
+            console.log(videoName, thumbGifs)
+
+            const foundGif = thumbGifs.find(({filename}) => filename.substring(0, filename.indexOf("_THUMB")) == videoName)
             if (foundGif){
                 console.log("found gif")
-                video.src = foundGif.url
-                const source = document.createElement("source")
-                source.src = url
+                createImageElement(div, foundGif.url)
             }
             else {
+                div.append(video)
                 video.src = url //fallback if gif isnt found
                 //prevents loading video unless it's needed
             }
@@ -143,14 +156,7 @@ async function createImages(urlList: string[], category: ImageCategory){
             continue
         }
         else {
-            const img = <HTMLImageElement>document.createElement("img")
-            img.className = "unselectable"
-            img.style.width = "max-content"
-            img.style.height = "max-content"
-            img.style.maxHeight = "400px"
-            img.style.maxWidth = "400px"
-            div.append(img)
-            img.src = url
+            createImageElement(div, url)
         }
         
         div.append(document.createElement("br"))
@@ -351,10 +357,11 @@ function updateModal(newIndex: number = -1){
         modalImage.style.display = "none"
     }
     else if (modalCategory.imageSource.includes(".gif")){
-        const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
-        if (source){
+        //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
+        const gif = thumbGifs.find(({url}) => { url == modalCategory.imageSource})
+        if (gif){
             console.log("gif replaced")
-            modalVideo.src = source.src
+            modalVideo.src = gif.videoUrl
             modalVideo.style.display = "inherit"
             modalImage.style.display = "none"
         }
