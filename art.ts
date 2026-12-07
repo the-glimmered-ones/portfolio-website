@@ -303,7 +303,6 @@ modal.addEventListener("click", () => {
 
 document.addEventListener("keydown", (event) => {
     const key = event.key
-    console.log(modalCategory)
     switch (key){
         case "ArrowLeft":
             ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
@@ -319,7 +318,6 @@ document.addEventListener("keydown", (event) => {
                 if (newItem){
                     for (let i = 0; i < modals.length; i++){
                         if (modals[i] == newItem){
-                            console.log("match found")
                             newIndex = i
                             updateModal(newIndex)
                             break
@@ -336,7 +334,6 @@ document.addEventListener("keydown", (event) => {
                 if (newItem){
                     for (let i = 0; i < modals.length; i++){
                         if (modals[i] == newItem){
-                            console.log("found: ", newItem)
                             newIndex = i
                             updateModal(newIndex)
                             break
