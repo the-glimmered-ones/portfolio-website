@@ -85,7 +85,7 @@
                 justify-content: center;
                 align-items: center;
             }
-            #modal-img {
+            .modal-media {
                 height: stretch;
                 max-height: 60vh;
                 align-self: center;
@@ -151,7 +151,8 @@
                 <span style="text-align: center;">up and down arrow keys to change categories
                     <br>left and right arrow keys to view this category
                 </span>
-                <img id="modal-img" class="unselectable" src="">
+                <img id="modal-img" class="unselectable modal-media" src="">
+                <video id="modal-video" class="modal-media" controls autoplay disablepictureinpicture loop muted controlslist="nodownload noplaybackrate nofullscreen" oncontextmenu="return false;"></video>
                 <div><span id="modal-caption"></span></div>
             </div>
             <div class="modalPanel" style="padding: 15px 25px; line-height: 16px; height: fit-content;">

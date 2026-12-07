@@ -103,7 +103,7 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.autoplay = true
             video.disablePictureInPicture = true
             video.loop = true
-            video.setAttribute("controlsList", "nodownload noplaybackrate")
+            video.setAttribute("controlsList", "nodownload noplaybackrate nofullscreen")
             video.addEventListener("contextmenu", () => {return false;})
             div.append(video)
             video.src = url
@@ -237,6 +237,7 @@ function addModalListeners() {
 
 const modal = (<HTMLDivElement>document.getElementById("modal"))
 const modalImage = (<HTMLImageElement>document.getElementById("modal-img"))
+const modalVideo = (<HTMLVideoElement>document.getElementById("modal-video"))
 const modalCaption = (<HTMLSpanElement>document.getElementById("modal-caption"))
 function showModal(this: HTMLElement) {
     modal.style.display = "flex"
@@ -304,7 +305,17 @@ function updateModal(newIndex: number = -1){
     }
     
     modalFileNumber.textContent = categoryIndex + " / " + modalCategory.length
-    modalImage.src = modalCategory.imageSource;
+    if (modalCategory.imageSource.includes(".mp4")){
+        modalVideo.src = modalCategory.imageSource;
+        modalVideo.style.display = "inherit"
+        modalImage.style.display = "none"
+    }
+    else {
+        modalImage.src = modalCategory.imageSource;
+        modalImage.style.display = "inherit"
+        modalVideo.style.display = "none"
+    }
+    
     modalCaption.textContent = modalCategory.description;
 
     const displayCategory = modalDisplayCategories[modalCategory.category.valueOf()]
