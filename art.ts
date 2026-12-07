@@ -315,7 +315,7 @@ document.addEventListener("keydown", (event) => {
             event.preventDefault();
             //( modalCategory.index != -1 ? updateModal(modalCategory.) : 0 )
             if (modalCategory.index != -1){
-                updateModal(modalCategory.index + modalCategory.length - 1)
+                updateModal(modalCategory.index + modalCategory.length)
             }
             break
         case "ArrowDown":
