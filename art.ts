@@ -351,7 +351,7 @@ document.addEventListener("keydown", (event) => {
 function getCategoryFirstElement(category: ImageCategory, change: number){
 
     let newCat = category + change
-    if (newCat.valueOf() >= 0 && newCat.valueOf() < Math.trunc((Object.keys(ImageCategory).length - 1)/2)){
+    if (newCat.valueOf() >= 0 && newCat.valueOf() < Math.trunc((Object.keys(ImageCategory).length)/2)){
         category = newCat
     }
     let id = getElementIdFromImageCategory(category)
