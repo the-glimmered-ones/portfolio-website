@@ -332,7 +332,7 @@ document.addEventListener("keydown", (event) => {
             event.preventDefault();
             if (modalCategory.index != -1) {
                 let newIndex = 0;
-                const newItem = getCategoryFirstElement(modalCategory.category+1)
+                const newItem = getCategoryFirstElement(modalCategory.category, 1)
                 if (newItem){
                     for (let i = 0; i < modals.length; i++){
                         if (modals[i] == newItem){
@@ -348,16 +348,17 @@ document.addEventListener("keydown", (event) => {
     }
 })
 
-function getCategoryFirstElement(category: ImageCategory){
-    if (category.valueOf() >= 0 && category.valueOf() < Math.trunc((Object.keys(ImageCategory).length - 1)/2)){
-        console.log(category.valueOf())
-        console.log(Object.keys(ImageCategory).length - 1)
-        let id = getElementIdFromImageCategory(category)
-        let categorySection;
-        if (id){
-            categorySection = <HTMLDivElement>document.getElementById(id)
-            return <HTMLDivElement>categorySection.children[3]
-        }
+function getCategoryFirstElement(category: ImageCategory, change: number){
+
+    let newCat = category + change
+    if (newCat.valueOf() >= 0 && newCat.valueOf() < Math.trunc((Object.keys(ImageCategory).length - 1)/2)){
+        category = newCat
+    }
+    let id = getElementIdFromImageCategory(category)
+    let categorySection;
+    if (id){
+        categorySection = <HTMLDivElement>document.getElementById(id)
+        return <HTMLDivElement>categorySection.children[3]
     }
 }
 
