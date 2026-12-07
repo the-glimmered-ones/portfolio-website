@@ -102,7 +102,6 @@ async function createImages(urlList: string[], category: ImageCategory){
     for (let url of urlList){
         if (url.indexOf(".gif") != -1 && url.indexOf("_THUMB") != -1){
             thumbGifs.push(new ThumbGif(url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")), url))
-            console.log("gif: ", url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")))
         }
     }
 
@@ -138,11 +137,9 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.addEventListener("focus", (e) => {
                 e.stopPropagation()
             })
-            console.log(videoName, thumbGifs)
 
             const foundGif = thumbGifs.find(({filename}) => filename.substring(0, filename.indexOf("_THUMB")) == videoName)
             if (foundGif){
-                console.log("found gif")
                 createImageElement(div, foundGif.url)
                 foundGif.videoUrl = url
             }
@@ -153,7 +150,6 @@ async function createImages(urlList: string[], category: ImageCategory){
             }
         }
         else if (url.includes("_THUMB")) {
-            console.log("image creation skipped")
             continue
         }
         else {
@@ -179,7 +175,6 @@ function addDescriptions(list: string[], category: ImageCategory){
     for (let i = list.length - 1; i >= 0; i--){
         if (list[i] == ""){
             list.splice(i, 1)
-            console.log("deleted empty desc")
         }
     }
     if (list.length != descList.length){
@@ -364,11 +359,8 @@ function updateModal(newIndex: number = -1){
     else if (modalCategory.imageSource.includes(".gif")){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
         
-        console.log(thumbGifs, modalCategory)
         const gif = thumbGifs.find((thumbGif) => { return thumbGif.url == modalCategory.imageSource})
-        console.log("gif: ", gif)
         if (gif){
-            console.log("gif replaced")
             modalVideo.src = gif.videoUrl
             modalVideo.style.display = "inherit"
             modalImage.style.display = "none"
