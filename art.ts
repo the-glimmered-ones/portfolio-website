@@ -60,7 +60,7 @@ class ThumbGif {
 }
 let thumbGifs: ThumbGif[] = []
 
-const enum ImageCategory{
+enum ImageCategory{
     DIGITAL,
     PIXEL,
     PEN_AND_INK,
@@ -349,11 +349,13 @@ document.addEventListener("keydown", (event) => {
 })
 
 function getCategoryFirstElement(category: ImageCategory){
-    let id = getElementIdFromImageCategory(category)
-    let categorySection;
-    if (id){
-        categorySection = <HTMLDivElement>document.getElementById(id)
-        return <HTMLDivElement>categorySection.children[3]
+    if (category.valueOf() >= 0 && category.valueOf() < Object.keys(ImageCategory).length){
+        let id = getElementIdFromImageCategory(category)
+        let categorySection;
+        if (id){
+            categorySection = <HTMLDivElement>document.getElementById(id)
+            return <HTMLDivElement>categorySection.children[3]
+        }
     }
 }
 
