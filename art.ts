@@ -365,7 +365,8 @@ function updateModal(newIndex: number = -1){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
         
         console.log(thumbGifs, modalCategory)
-        const gif = thumbGifs.find(({url}) => { url == modalCategory.imageSource})
+        const gif = thumbGifs.find((thumbGif) => { thumbGif.url == modalCategory.imageSource})
+        console.log("gif: ", gif)
         if (gif){
             console.log("gif replaced")
             modalVideo.src = gif.videoUrl
