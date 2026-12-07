@@ -335,7 +335,7 @@ document.addEventListener("keydown", (event) => {
                 if (newItem){
                     for (let i = 0; i < modals.length; i++){
                         if (modals[i] == newItem){
-                            console.log("match found")
+                            console.log("found: ", newItem)
                             updateModal(newIndex)
                             break
                         }
