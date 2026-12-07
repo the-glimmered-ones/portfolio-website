@@ -136,11 +136,12 @@ async function createImages(urlList: string[], category: ImageCategory){
                 video.src = url //fallback if gif isnt found
                 //prevents loading video unless it's needed
             }
-
+        }
+        else if (url.includes("_THUMB")) {
+            console.log("image creation skipped")
+            continue
         }
         else {
-            if (url.includes("_THUMB")) {return}
-
             const img = <HTMLImageElement>document.createElement("img")
             img.className = "unselectable"
             img.style.width = "max-content"
