@@ -352,6 +352,10 @@ function updateModal(newIndex: number = -1){
     }
     
     modalFileNumber.textContent = categoryIndex + " / " + modalCategory.length
+    modalImage.src = modalCategory.imageSource;
+    modalImage.style.display = "inherit"
+    modalVideo.style.display = "none"
+
     if (modalCategory.imageSource.includes(".mp4")){
         modalVideo.src = modalCategory.imageSource;
         modalVideo.style.display = "inherit"
@@ -359,7 +363,8 @@ function updateModal(newIndex: number = -1){
     }
     else if (modalCategory.imageSource.includes(".gif")){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
-        console.log(thumbGifs)
+        
+        console.log(thumbGifs, modalCategory)
         const gif = thumbGifs.find(({url}) => { url == modalCategory.imageSource})
         if (gif){
             console.log("gif replaced")
@@ -367,11 +372,6 @@ function updateModal(newIndex: number = -1){
             modalVideo.style.display = "inherit"
             modalImage.style.display = "none"
         }
-    }
-    else {
-        modalImage.src = modalCategory.imageSource;
-        modalImage.style.display = "inherit"
-        modalVideo.style.display = "none"
     }
     
     modalCaption.textContent = modalCategory.description;
