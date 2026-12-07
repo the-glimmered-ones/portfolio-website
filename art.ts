@@ -125,6 +125,7 @@ async function createImages(urlList: string[], category: ImageCategory){
                 e.stopPropagation()
             })
             div.append(video)
+            console.log(videoName, gifs)
             const foundGif = gifs.find(({filename}) => filename == videoName)
             if (foundGif){
                 console.log("found gif")
