@@ -92,13 +92,29 @@ async function createImages(urlList: string[], category: ImageCategory){
         if (!destination) {return}
         const div = document.createElement("div")
         div.className = "show-modal"
-        const img = document.createElement("img")
-        img.className = "unselectable"
-        img.style.width = "max-content"
-        img.style.height = "max-content"
-        img.style.maxHeight = "400px"
-        img.style.maxWidth = "400px"
-        div.append(img)
+        if (url.includes(".mp4")){
+            const video = <HTMLVideoElement>document.createElement("video")
+            video.style.width = "max-content"
+            video.style.height = "max-content"
+            video.style.maxHeight = "400px"
+            video.style.maxWidth = "400px"
+            video.muted = true
+            video.controls = true
+            video.autoplay = true
+            div.append(video)
+            video.src = url
+        }
+        else {
+            const img = <HTMLImageElement>document.createElement("img")
+            img.className = "unselectable"
+            img.style.width = "max-content"
+            img.style.height = "max-content"
+            img.style.maxHeight = "400px"
+            img.style.maxWidth = "400px"
+            div.append(img)
+            img.src = url
+        }
+        
         div.append(document.createElement("br"))
         const span = document.createElement("span")
         span.textContent = "Description"
@@ -107,7 +123,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         destination.append(div)
         div.style.paddingTop = "5px"
         div.style.paddingBottom = "5px"
-        img.src = url
+        
     }
     addModalListeners()
 }
