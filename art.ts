@@ -99,8 +99,10 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.style.maxHeight = "400px"
             video.style.maxWidth = "400px"
             video.muted = true
-            video.controls = false
+            video.controls = true
             video.autoplay = true
+            video.disablePictureInPicture = true
+            video.loop = true
             video.setAttribute("controlsList", "nodownload noplaybackrate")
             video.addEventListener("contextmenu", () => {return false;})
             div.append(video)
