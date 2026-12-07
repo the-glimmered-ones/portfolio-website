@@ -332,7 +332,7 @@ document.addEventListener("keydown", (event) => {
                 const newItem = getCategoryFirstElement(modalCategory.category+1)
                 console.log(newItem, modals.length)
                 for (let i = 0; i < modals.length; i++){
-                    if (modals[i].getAttribute('name') == newItem.getAttribute('name')){
+                    if (modals[i] == newItem){
                         console.log("match found")
                         updateModal(newIndex)
                         break
