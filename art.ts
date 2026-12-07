@@ -100,6 +100,7 @@ async function createImages(urlList: string[], category: ImageCategory){
     for (let url of urlList){
         if (url.indexOf(".gif") != -1){
             gifs.push(new Gif(url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")), url))
+            console.log("gif: ", url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")))
         }
     }
 
@@ -126,6 +127,7 @@ async function createImages(urlList: string[], category: ImageCategory){
             div.append(video)
             const foundGif = gifs.find(({filename}) => filename == videoName)
             if (foundGif){
+                console.log("found gif")
                 video.src = foundGif.url
                 const source = document.createElement("source")
                 source.src = url
@@ -341,6 +343,7 @@ function updateModal(newIndex: number = -1){
     else if (modalCategory.imageSource.includes(".gif")){
         const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
         if (source){
+            console.log("gif replaced")
             modalVideo.src = source.src
             modalVideo.style.display = "inherit"
             modalImage.style.display = "none"
