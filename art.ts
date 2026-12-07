@@ -316,11 +316,13 @@ document.addEventListener("keydown", (event) => {
             if (modalCategory.index != -1) {
                 let newIndex = 0;
                 const newItem = getCategoryFirstElement(modalCategory.category-1)
-                for (let i = 0; i < modals.length; i++){
-                    if (modals[i] == newItem){
-                        console.log("match found")
-                        updateModal(newIndex)
-                        break
+                if (newItem){
+                    for (let i = 0; i < modals.length; i++){
+                        if (modals[i] == newItem){
+                            console.log("match found")
+                            updateModal(newIndex)
+                            break
+                        }
                     }
                 }
             }
@@ -330,11 +332,13 @@ document.addEventListener("keydown", (event) => {
             if (modalCategory.index != -1) {
                 let newIndex = 0;
                 const newItem = getCategoryFirstElement(modalCategory.category+1)
-                for (let i = 0; i < modals.length; i++){
-                    if (modals[i] == newItem){
-                        console.log("match found")
-                        updateModal(newIndex)
-                        break
+                if (newItem){
+                    for (let i = 0; i < modals.length; i++){
+                        if (modals[i] == newItem){
+                            console.log("match found")
+                            updateModal(newIndex)
+                            break
+                        }
                     }
                 }
             }
@@ -344,8 +348,11 @@ document.addEventListener("keydown", (event) => {
 
 function getCategoryFirstElement(category: ImageCategory){
     let id = getElementIdFromImageCategory(category)
-    const categorySection = <HTMLDivElement>document.getElementById(id)
-    return <HTMLDivElement>categorySection.children[3]
+    let categorySection;
+    if (id){
+        categorySection = <HTMLDivElement>document.getElementById(id)
+        return <HTMLDivElement>categorySection.children[3]
+    }
 }
 
 const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
