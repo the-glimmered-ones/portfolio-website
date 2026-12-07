@@ -329,7 +329,7 @@ document.addEventListener("keydown", (event) => {
                 console.log(newIndex)
                 
 
-                const newItem = (<HTMLDivElement>document.getElementById(`#${getElementIdFromImageCategory(modalCategory.category+1)}`)).firstChild
+                const newItem = (<HTMLDivElement>document.getElementById(`${getElementIdFromImageCategory(modalCategory.category+1)}`)).firstChild
                 for (let i = 0; i < modals.length; i++){
                     if (modals[i].firstChild == newItem){
                         console.log("match found")
