@@ -315,7 +315,7 @@ document.addEventListener("keydown", (event) => {
             event.preventDefault();
             if (modalCategory.index != -1) {
                 let newIndex = 0;
-                const newItem = getCategoryFirstElement(modalCategory.category-1)
+                const newItem = getCategoryFirstElement(modalCategory.category, -1)
                 if (newItem){
                     for (let i = 0; i < modals.length; i++){
                         if (modals[i] == newItem){
