@@ -103,8 +103,12 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.autoplay = true
             video.disablePictureInPicture = true
             video.loop = true
+            video.tabIndex = -1
             //video.setAttribute("controlsList", "nodownload noplaybackrate nofullscreen")
             video.oncontextmenu = () => {return false}
+            video.addEventListener("focus", (e) => {
+                e.stopPropagation()
+            })
             //video.addEventListener("contextmenu", () => {return false;})
             div.append(video)
             video.src = url
