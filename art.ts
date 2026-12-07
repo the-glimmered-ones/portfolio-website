@@ -303,6 +303,7 @@ modal.addEventListener("click", () => {
 
 document.addEventListener("keydown", (event) => {
     const key = event.key
+    console.log(modalCategory)
     switch (key){
         case "ArrowLeft":
             ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
