@@ -346,7 +346,7 @@ document.addEventListener("keydown", (event) => {
 function getCategoryFirstElement(category: ImageCategory){
     const id = getElementIdFromImageCategory(category)
     const categorySection = <HTMLDivElement>document.getElementById(id)
-    return <HTMLDivElement>categorySection
+    return <HTMLDivElement>categorySection.children[3]
 }
 
 const modalFileNumber = (<HTMLSpanElement>document.getElementById("modalFileNumber"))
