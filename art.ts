@@ -351,6 +351,7 @@ document.addEventListener("keydown", (event) => {
 function getCategoryFirstElement(category: ImageCategory){
     if (category.valueOf() >= 0 && category.valueOf() < Object.keys(ImageCategory).length - 1){
         console.log(category.valueOf())
+        console.log(Object.keys(ImageCategory).length - 1)
         let id = getElementIdFromImageCategory(category)
         let categorySection;
         if (id){
