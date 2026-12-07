@@ -126,7 +126,7 @@ async function createImages(urlList: string[], category: ImageCategory){
             })
             div.append(video)
             console.log(videoName, gifs)
-            const foundGif = gifs.find(({filename}) => filename == videoName)
+            const foundGif = gifs.find(({filename}) => filename.substring(0, filename.indexOf("_THUMB")) == videoName)
             if (foundGif){
                 console.log("found gif")
                 video.src = foundGif.url
