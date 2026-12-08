@@ -116,6 +116,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         const div = document.createElement("div")
         div.className = "show-modal"
         url = getUrlPathFromImageCategory(category) + url
+        console.log(url)
         if (url.includes(".mp4")){
             const videoName = url.substring(url.lastIndexOf("/") + 1, url.indexOf(".mp4"))
             const video = <HTMLVideoElement>document.createElement("video")
