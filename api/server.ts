@@ -138,7 +138,6 @@ const server = Bun.serve({
                 const photoshopFiles = photoshop.files
                 const photoshopDescriptions = photoshop.descriptions
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, serveArtFiles(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
-                console.log("sent")
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, new ArtURLs(digitalDescriptions, penAndInkDescriptions, pixelDescriptions, photoshopDescriptions))))
 
                 ws.data.recievedArt = true
