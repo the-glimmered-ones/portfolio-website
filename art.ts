@@ -329,7 +329,7 @@ navLeft.addEventListener("click", () => {
 })
 navUp.addEventListener("click", () => {
     changeCategory(-1)
-})
+}, {"capture":true})
 navDown.addEventListener("click", () => {
     changeCategory(1)
 })
