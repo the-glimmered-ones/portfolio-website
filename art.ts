@@ -429,7 +429,7 @@ function updateModal(newIndex: number = -1){
     }
     else if (modalCategory.imageSource.includes(".gif")){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
-        const gif = thumbGifs.find((thumbGif) => { return thumbGif.url == modalCategory.imageSource})
+        const gif = thumbGifs.find((thumbGif) => { return thumbGif.url == new URL(modalCategory.imageSource).pathname})
         console.log(modalCategory, gif)
         if (gif){
             modalVideo.src = gif.videoUrl
