@@ -1,3 +1,4 @@
+import { BunFile } from "bun"
 export class ArtURLs {
     digital: string[] = []
     penAndInk: string[] = []
@@ -9,6 +10,13 @@ export class ArtURLs {
         this.pixel = pixel
         this.photoshop = photoshop
     }
+}
+
+export class ArtFiles {
+    digitalFiles: BunFile[] = []
+    penAndInkFiles: BunFile[] = []
+    pixelFiles: BunFile[] = []
+    photoshopFiles: BunFile[] = []
 }
 
 export class FileCategory{
