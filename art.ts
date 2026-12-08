@@ -324,10 +324,12 @@ const navLeft = <HTMLButtonElement>document.getElementById("navLeft")
 const navUp = <HTMLButtonElement>document.getElementById("navUp")
 const navDown = <HTMLButtonElement>document.getElementById("navDown")
 const navRight = <HTMLButtonElement>document.getElementById("navRight")
-navLeft.addEventListener("click", () => {
+navLeft.addEventListener("click", (e) => {
+    e.preventDefault();
     ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
 })
-navUp.addEventListener("click", () => {
+navUp.addEventListener("click", (e) => {
+    e.preventDefault();
     changeCategory(-1)
 })
 navDown.addEventListener("click", () => {
