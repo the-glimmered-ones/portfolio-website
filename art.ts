@@ -320,6 +320,23 @@ modal.addEventListener("click", () => {
     updateModal()
 }, {"capture":true})
 
+const navLeft = <HTMLButtonElement>document.getElementById("navLeft")
+const navUp = <HTMLButtonElement>document.getElementById("navUp")
+const navDown = <HTMLButtonElement>document.getElementById("navDown")
+const navRight = <HTMLButtonElement>document.getElementById("navRight")
+navLeft.addEventListener("click", () => {
+    ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
+})
+navUp.addEventListener("click", () => {
+    changeCategory(-1)
+})
+navDown.addEventListener("click", () => {
+    changeCategory(1)
+})
+navRight.addEventListener("click", () => {
+    ( modalCategory.index != -1 ? updateModal(modalCategory.index + 1) : 0 )
+})
+
 document.addEventListener("keydown", (event) => {
     const key = event.key
     switch (key){
@@ -331,38 +348,30 @@ document.addEventListener("keydown", (event) => {
             break
         case "ArrowUp":
             event.preventDefault();
-            if (modalCategory.index != -1) {
-                let newIndex = 0;
-                const newItem = getCategoryFirstElement(modalCategory.category, -1)
-                if (newItem){
-                    for (let i = 0; i < modals.length; i++){
-                        if (modals[i] == newItem){
-                            newIndex = i
-                            updateModal(newIndex)
-                            break
-                        }
-                    }
-                }
-            }
+            changeCategory(-1)
             break
         case "ArrowDown":
             event.preventDefault();
-            if (modalCategory.index != -1) {
-                let newIndex = 0;
-                const newItem = getCategoryFirstElement(modalCategory.category, 1)
-                if (newItem){
-                    for (let i = 0; i < modals.length; i++){
-                        if (modals[i] == newItem){
-                            newIndex = i
-                            updateModal(newIndex)
-                            break
-                        }
-                    }
-                }
-            }
+            changeCategory(1)
             break
     }
 })
+
+function changeCategory(changeAmt: number){
+    if (modalCategory.index != -1) {
+        let newIndex = 0;
+        const newItem = getCategoryFirstElement(modalCategory.category, changeAmt)
+        if (newItem){
+            for (let i = 0; i < modals.length; i++){
+                if (modals[i] == newItem){
+                    newIndex = i
+                    updateModal(newIndex)
+                    break
+                }
+            }
+        }
+    }
+}
 
 function getCategoryFirstElement(category: ImageCategory, change: number){
 

@@ -102,7 +102,7 @@
                 font-size: 15px;
                 color: white;
                 font-style: normal;
-                border: rgb(128 128 128 / 40%) 1px solid;
+                border: rgb(128 128 128 / 75%) 1px solid;
             }
             .unselectable {
                 -khtml-user-select: none;
@@ -135,6 +135,25 @@
                 justify-content: center;
                 margin: 0 2vw;
             }
+            #modalNav{
+                position: absolute;
+                bottom: 1vh;
+                display: flex;
+                width: 25vw;
+                min-height: 4vh;
+                justify-content: center;
+                align-content: center;
+            }
+            .modalNavButtons{
+                background-color: #202020;
+                color: white;
+                border: 1px solid;
+                width: stretch;
+                :active {
+                    color: rgb(50, 224, 50);
+                    background-color: black;
+                }
+            }
         </style>
     </head>
     <body>
@@ -142,6 +161,12 @@
         <!--<div class="show-modal" style="width: 200px;height: 200px;"><img class="unselectable" style="width: stretch;" src="favicon.ico"><span>hihi</span></div>
         <div class="show-modal" style="width: 200px;height: 200px;"><img class="unselectable" style="width: stretch;" src="favicon.ico"><span>2hi</span></div>-->
         <div id="modal">
+            <div id="modalNav">
+                <button id="navLeft" class="modalNavButtons">🡨</button>
+                <button id="navUp" class="modalNavButtons">🡩</button>
+                <button id="navDown" class="modalNavButtons">🡫</button>
+                <button id="navRight" class="modalNavButtons">🡪</button>
+            </div>
             <div class="modalPanel">
                 -----------<br>[[Database]]<br>------------
                 <span style="color: rgb(50, 224, 50);" class="modalCategory">&gt;Digital</span>
