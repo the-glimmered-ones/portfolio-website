@@ -106,7 +106,7 @@ const server = Bun.serve({
         // "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
         // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
         "/art/": {},
-        "/art/*": ({url}) => { console.log(url); Bun.file(url) }
+        "/art/*": new Response("Static file")
     },
     fetch(req, server){
         if (req.url.includes("/art/") && server.upgrade(req, { data: {recievedArt: false} })) {
