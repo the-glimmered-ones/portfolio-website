@@ -12,13 +12,6 @@ export class ArtURLs {
     }
 }
 
-export class ArtFiles {
-    digitalFiles: BunFile[] = []
-    penAndInkFiles: BunFile[] = []
-    pixelFiles: BunFile[] = []
-    photoshopFiles: BunFile[] = []
-}
-
 export class FileCategory{
     "name": string
     "files": string[]

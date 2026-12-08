@@ -3,7 +3,7 @@ import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
 import { issueSignedToken, presignUrl } from '@vercel/blob'
-import { FileList, ArtURLs, ServerPacket, ServerPacketType, FileCategory, ArtFiles } from "../consts";
+import { FileList, ArtURLs, ServerPacket, ServerPacketType, FileCategory } from "../consts";
 import { BunFile } from "bun"
 
 console.log("server file reached")
@@ -63,22 +63,24 @@ console.log(PORT)
 // }
 
 
-async function serveArtFiles(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[], photoshopFiles: string[]) {
-    const files = new ArtFiles
+function serveArtFiles(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[], photoshopFiles: string[]) {
+    const digitalURLs: string[] = []
+    const penAndInkURLs: string[] = []
+    const pixelURLs: string[] = []
+    const photoshopURLs: string[] = []
     for (let path of digitalFiles){
-        files.digitalFiles.push(await Bun.file(path))
-        //res = await fetch(presignedUrl);
+        digitalURLs.push(path)
     }
     for (let path of penAndInkFiles){
-        files.penAndInkFiles.push(await Bun.file(path))
+        penAndInkURLs.push(path)
     }
     for (let path of pixelFiles){
-        files.pixelFiles.push(await Bun.file(path))
+        pixelURLs.push(path)
     }
     for (let path of photoshopFiles){
-        files.photoshopFiles.push(await Bun.file(path))
+        photoshopURLs.push(path)
     }
-    return files
+    return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs, photoshopURLs)
 }
 
 class Client {
@@ -126,7 +128,7 @@ const server = Bun.serve({
                 const photoshop = <FileCategory>fileList.folders.find(({name}) => name == "photoshop")
                 const photoshopFiles = photoshop.files
                 const photoshopDescriptions = photoshop.descriptions
-                ws.send(JSON.stringify(new ServerPacket(, serveArtFiles(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
+                ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, serveArtFiles(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
                 //ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, new ArtURLs(digitalDescriptions, penAndInkDescriptions, pixelDescriptions, photoshopDescriptions))))
 
