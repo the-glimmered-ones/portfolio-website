@@ -106,10 +106,10 @@ const server = Bun.serve({
         // "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
         // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
         //"/art/": new Response(""),
-        "/art/digital/*": ({url}) => {let path = "." + new URL(url).pathname; console.log(url); return new Response(Bun.file(path))},
-        "/art/pen-and-ink/*": ({url}) => {let path = "." + new URL(url).pathname; console.log(url); return new Response(Bun.file(path))},
-        "/art/pixel/*": async (req) => { let file = Bun.file("." + new URL(req.url).pathname).image().webp(); return new Response(await file.blob())},
-        "/art/photoshop/*": ({url}) => {let path = "." + new URL(url).pathname; console.log(url); return new Response(Bun.file(path))}
+        "/art/digital/*": async (req) => { let file = Bun.file("." + new URL(req.url).pathname).image(); return new Response(await file.blob())},
+        "/art/pen-and-ink/*": async (req) => { let file = Bun.file("." + new URL(req.url).pathname).image(); return new Response(await file.blob())},
+        "/art/pixel/*": async (req) => { let file = Bun.file("." + new URL(req.url).pathname).image(); return new Response(await file.blob())},
+        "/art/photoshop/*": async (req) => { let file = Bun.file("." + new URL(req.url).pathname).image(); return new Response(await file.blob())},
     },
     fetch(req, server){
         if (req.url.includes("/art/") && server.upgrade(req, { data: {recievedArt: false} })) {
