@@ -72,25 +72,20 @@ let pixelLength: number = 0
 let photoshopLength: number = 0
 async function createImages(urlList: string[], category: ImageCategory){
     let destination;
-    let source;
     switch (category){
         case ImageCategory.DIGITAL:
-            source = document.getElementById("digital-toggle")
             destination = document.getElementById("digital-content")
             digitalLength = urlList.length
             break
         case ImageCategory.PEN_AND_INK:
-            source = document.getElementById("pen-and-ink-toggle")
             destination = document.getElementById("pen-and-ink-content")
             penAndInkLength = urlList.length
             break
         case ImageCategory.PIXEL:
-            source = document.getElementById("pixel-toggle")
             destination = document.getElementById("pixel-content")
             pixelLength = urlList.length
             break
         case ImageCategory.PHOTOSHOP:
-            source = document.getElementById("photoshop-toggle")
             destination = document.getElementById("photoshop-content")
             photoshopLength = urlList.length
             break
@@ -120,6 +115,7 @@ async function createImages(urlList: string[], category: ImageCategory){
     for (let url of urlList){
         const div = document.createElement("div")
         div.className = "show-modal"
+        url = getUrlPathFromImageCategory(category) + url
         if (url.includes(".mp4")){
             const videoName = url.substring(url.lastIndexOf("/") + 1, url.indexOf(".mp4"))
             const video = <HTMLVideoElement>document.createElement("video")
@@ -204,6 +200,27 @@ function getElementIdFromImageCategory(cat: ImageCategory): string {
             throw new Error("bad description category")
     }
     return id
+}
+
+function getUrlPathFromImageCategory(cat: ImageCategory): string {
+    let path: string = ""
+    switch(cat){
+        case ImageCategory.DIGITAL:
+            path = "digital/"
+            break
+        case ImageCategory.PEN_AND_INK:
+            path = "pen-and-ink/"
+            break
+        case ImageCategory.PIXEL:
+            path = "pixel/"
+            break
+        case ImageCategory.PHOTOSHOP:
+            path = "photoshop/"
+            break
+        default:
+            throw new Error("bad description category")
+    }
+    return "/art/" + path
 }
 
 function getImageCategoryFromElementId(id: string): ImageCategory {
