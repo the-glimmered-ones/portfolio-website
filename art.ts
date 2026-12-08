@@ -312,24 +312,27 @@ function showModal(this: HTMLElement) {
 }
 
 modal.addEventListener("click", () => {
-    modal.style.display = "none"
-    modalCategory.index = -1
-    modalCategory.length = 0
-    modalCategory.imageSource = ""
-    modalCategory.description = ""
-    updateModal()
+    if (navUp.style.color == "white"){
+        modal.style.display = "none"
+        modalCategory.index = -1
+        modalCategory.length = 0
+        modalCategory.imageSource = ""
+        modalCategory.description = ""
+        updateModal()
+    }
+    else{
+        return
+    }
 })
 
 const navLeft = <HTMLButtonElement>document.getElementById("navLeft")
 const navUp = <HTMLButtonElement>document.getElementById("navUp")
 const navDown = <HTMLButtonElement>document.getElementById("navDown")
 const navRight = <HTMLButtonElement>document.getElementById("navRight")
-navLeft.addEventListener("click", (e) => {
-    e.preventDefault();
+navLeft.addEventListener("click", () => {
     ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
 })
-navUp.addEventListener("click", (e) => {
-    e.preventDefault();
+navUp.addEventListener("click", () => {
     changeCategory(-1)
 })
 navDown.addEventListener("click", () => {
