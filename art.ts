@@ -112,7 +112,7 @@ async function createImages(urlList: string[], category: ImageCategory){
         img.src = source
         return img;
     }
-
+    console.log("thumbgifs:",thumbGifs)
     for (let url of urlList){
         const div = document.createElement("div")
         div.className = "show-modal"
@@ -134,9 +134,10 @@ async function createImages(urlList: string[], category: ImageCategory){
             video.addEventListener("focus", (e) => {
                 e.stopPropagation()
             })
-
+    
             const foundGif = thumbGifs.find(({filename}) => filename.substring(0, filename.indexOf("_THUMB")) == videoName)
             if (foundGif){
+                console.log("foundgif:",thumbGifs, foundGif)
                 createImageElement(div, foundGif.url)
                 foundGif.videoUrl = url
             }
