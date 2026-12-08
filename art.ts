@@ -117,7 +117,6 @@ async function createImages(urlList: string[], category: ImageCategory){
         const div = document.createElement("div")
         div.className = "show-modal"
         url = getUrlPathFromImageCategory(category) + url
-        console.log(url)
         if (url.includes(".mp4")){
             const videoName = url.substring(url.lastIndexOf("/") + 1, url.indexOf(".mp4"))
             const video = <HTMLVideoElement>document.createElement("video")
@@ -429,8 +428,8 @@ function updateModal(newIndex: number = -1){
     }
     else if (modalCategory.imageSource.includes(".gif")){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
-        
         const gif = thumbGifs.find((thumbGif) => { return thumbGif.url == modalCategory.imageSource})
+        console.log(modalCategory, gif)
         if (gif){
             modalVideo.src = gif.videoUrl
             modalVideo.style.display = "inherit"
