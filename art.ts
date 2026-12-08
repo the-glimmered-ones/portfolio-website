@@ -95,6 +95,7 @@ async function createImages(urlList: string[], category: ImageCategory){
 
     if (!destination) {return}
     for (let url of urlList){
+        url = getUrlPathFromImageCategory(category) + url
         if (url.indexOf(".gif") != -1 && url.indexOf("_THUMB") != -1){
             thumbGifs.push(new ThumbGif(url.substring(url.lastIndexOf("/") + 1, url.indexOf(".gif")), url))
         }

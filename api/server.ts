@@ -107,7 +107,7 @@ const server = Bun.serve({
         // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
         //"/art/": new Response(""),
         "/art/digital/*": new Response("Static file"),
-        "/art/penAndInk/*": new Response("Static file"),
+        "/art/pen-and-ink/*": new Response("Static file"),
         "/art/pixel/*": new Response("Static file"),
         "/art/photoshop/*": new Response("Static file")
     },
@@ -138,7 +138,7 @@ const server = Bun.serve({
                 const photoshopFiles = photoshop.files
                 const photoshopDescriptions = photoshop.descriptions
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, serveArtFiles(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
-                //ws.send(JSON.stringify(new ServerPacket(ServerPacketType.ART_FILES, await serveAll(digitalFiles, penAndInkFiles, pixelFiles, photoshopFiles))))
+                console.log("sent")
                 ws.send(JSON.stringify(new ServerPacket(ServerPacketType.DESCRIPTIONS, new ArtURLs(digitalDescriptions, penAndInkDescriptions, pixelDescriptions, photoshopDescriptions))))
 
                 ws.data.recievedArt = true
