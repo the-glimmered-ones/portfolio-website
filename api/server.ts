@@ -105,7 +105,7 @@ const server = Bun.serve({
         // "/art/digital/*": ({url}) => {return serveRes(url, "digital")},
         // "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
         // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
-        "/art/": {},
+        "/art/": new Response(""),
         "/art/*": new Response("Static file")
     },
     fetch(req, server){
