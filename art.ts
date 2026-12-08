@@ -419,11 +419,13 @@ function updateModal(newIndex: number = -1){
     modalImage.src = modalCategory.imageSource;
     modalImage.style.display = "inherit"
     modalVideo.style.display = "none"
+    modalVideo.src = ""
 
     if (modalCategory.imageSource.includes(".mp4")){
         modalVideo.src = modalCategory.imageSource;
         modalVideo.style.display = "inherit"
         modalImage.style.display = "none"
+        modalImage.src = ""
     }
     else if (modalCategory.imageSource.includes(".gif")){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
