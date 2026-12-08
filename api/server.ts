@@ -83,6 +83,11 @@ function serveArtFiles(digitalFiles: string[], penAndInkFiles: string[], pixelFi
     return new ArtURLs(digitalURLs, penAndInkURLs, pixelURLs, photoshopURLs)
 }
 
+function fetchFile(url: string){
+    console.log(url)
+    Bun.file(url)
+}
+
 class Client {
     recievedArt: boolean = false
 }
@@ -100,7 +105,7 @@ const server = Bun.serve({
         // "/art/digital/*": ({url}) => {return serveRes(url, "digital")},
         // "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
         // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
-        "/art/*": ({url}) => { Bun.file(url) }
+        "/art/*": ({url}) => { fetchFile(url) }
     },
     fetch(req, server){
         if (req.url.includes("/art/") && server.upgrade(req, { data: {recievedArt: false} })) {
