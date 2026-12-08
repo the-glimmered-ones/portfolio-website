@@ -318,7 +318,7 @@ modal.addEventListener("click", () => {
     modalCategory.imageSource = ""
     modalCategory.description = ""
     updateModal()
-}, {"capture":true})
+})
 
 const navLeft = <HTMLButtonElement>document.getElementById("navLeft")
 const navUp = <HTMLButtonElement>document.getElementById("navUp")
@@ -329,7 +329,7 @@ navLeft.addEventListener("click", () => {
 })
 navUp.addEventListener("click", () => {
     changeCategory(-1)
-}, {"capture":true})
+})
 navDown.addEventListener("click", () => {
     changeCategory(1)
 })
