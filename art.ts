@@ -311,18 +311,14 @@ function showModal(this: HTMLElement) {
     updateModal()
 }
 
-modal.addEventListener("click", () => {
-    if (navUp.style.color == "white"){
-        modal.style.display = "none"
-        modalCategory.index = -1
-        modalCategory.length = 0
-        modalCategory.imageSource = ""
-        modalCategory.description = ""
-        updateModal()
-    }
-    else{
-        return
-    }
+const exitModal = (<HTMLDivElement>document.getElementById("exitModal"))
+exitModal.addEventListener("click", () => {
+    modal.style.display = "none"
+    modalCategory.index = -1
+    modalCategory.length = 0
+    modalCategory.imageSource = ""
+    modalCategory.description = ""
+    updateModal()
 })
 
 const navLeft = <HTMLButtonElement>document.getElementById("navLeft")
