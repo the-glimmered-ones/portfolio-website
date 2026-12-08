@@ -331,15 +331,19 @@ const navDown = <HTMLButtonElement>document.getElementById("navDown")
 const navRight = <HTMLButtonElement>document.getElementById("navRight")
 navLeft.addEventListener("click", () => {
     ( modalCategory.index != -1 ? updateModal(modalCategory.index - 1) : 0 )
+    navLeft.style.removeProperty(":hover")
 })
 navUp.addEventListener("click", () => {
     changeCategory(-1)
+    navUp.style.removeProperty(":hover")
 })
 navDown.addEventListener("click", () => {
     changeCategory(1)
+    navDown.style.removeProperty(":hover")
 })
 navRight.addEventListener("click", () => {
     ( modalCategory.index != -1 ? updateModal(modalCategory.index + 1) : 0 )
+    navRight.style.removeProperty(":hover")
 })
 
 document.addEventListener("keydown", (event) => {
