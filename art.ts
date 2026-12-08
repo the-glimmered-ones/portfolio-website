@@ -112,7 +112,6 @@ async function createImages(urlList: string[], category: ImageCategory){
         img.src = source
         return img;
     }
-    console.log("thumbgifs:",thumbGifs)
     for (let url of urlList){
         const div = document.createElement("div")
         div.className = "show-modal"
@@ -137,7 +136,6 @@ async function createImages(urlList: string[], category: ImageCategory){
     
             const foundGif = thumbGifs.find(({filename}) => filename.substring(0, filename.indexOf("_THUMB")) == videoName)
             if (foundGif){
-                console.log("foundgif:",thumbGifs, foundGif)
                 createImageElement(div, foundGif.url)
                 foundGif.videoUrl = url
             }
@@ -430,7 +428,6 @@ function updateModal(newIndex: number = -1){
     else if (modalCategory.imageSource.includes(".gif")){
         //const source = <HTMLSourceElement>(<HTMLVideoElement>modals[modalCategory.index].firstChild).children[0];
         const gif = thumbGifs.find((thumbGif) => { return thumbGif.url == new URL(modalCategory.imageSource).pathname})
-        console.log(modalCategory, gif)
         if (gif){
             modalVideo.src = gif.videoUrl
             modalVideo.style.display = "inherit"
