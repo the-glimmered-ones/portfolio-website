@@ -109,7 +109,7 @@ const server = Bun.serve({
         "/art/digital/*": new Response("Static file"),
         "/art/pen-and-ink/*": new Response("Static file"),
         "/art/pixel/*": new Response("Static file"),
-        "/art/photoshop/*": new Response("Static file")
+        "/art/photoshop/*": ({url}) => new Response(Bun.file(url))
     },
     fetch(req, server){
         if (req.url.includes("/art/") && server.upgrade(req, { data: {recievedArt: false} })) {
