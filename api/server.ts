@@ -2,66 +2,13 @@ import index from "../index.html"
 import code from "../code.html"
 import art from "../art.html"
 import about from "../about.html"
-import { issueSignedToken, presignUrl } from '@vercel/blob'
 import { FileList, ArtURLs, ServerPacket, ServerPacketType, FileCategory } from "../consts";
-import { BunFile } from "bun"
 
 console.log("server file reached")
 //const HOST_NAME = "localhost"
 const PORT = 2323
 const ART_STORE_URL = "https://y1srumwmhlmocc73.private.blob.vercel-storage.com/"
 console.log(PORT)
-
-// async function serveAll(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[], photoshopFiles: string[]) {
-//     const digitalURLs: BunFile[] = []
-//     const penAndInkURLs: BunFile[] = []
-//     const pixelURLs: BunFile[] = []
-//     const photoshopURLs: BunFile[] = []
-
-//     // async function signURL(path: string, subfolder: string) {
-//     //     let filePath = subfolder + "/" + path
-//     //     if (subfolder == "digital" || subfolder == "pixel"){
-//     //         const pathStart = filePath.slice(0,filePath.indexOf(subfolder) + subfolder.length)
-//     //         const pathEnd = filePath.slice(pathStart.length)
-//     //         filePath = pathStart + "-art" + pathEnd
-//     //     }
-
-//     //     const token = await issueSignedToken({
-//     //     pathname: filePath,
-//     //     operations: ['get'],
-//     //     // validUntil: Date.now() + 60 * 60 * 1000,
-//     //     });
-
-//     //     // Sign a URL valid for 5 minutes, even though the token is valid for 1 hour.
-//     //     const { presignedUrl } = await presignUrl(token, {
-//     //     operation: 'get',
-//     //     pathname: filePath,
-//     //     access: 'private',
-//     //     // validUntil: Date.now() + 5 * 60 * 1000,
-//     //     });
-//     //     //console.log(presignedUrl)
-
-//     //     return presignedUrl;
-//     // }
-
-//     //let res = new Response();
-    // for (let path of digitalFiles){
-    //     digitalURLs.push(await Bun.file(path))
-    //     //res = await fetch(presignedUrl);
-    // }
-    // for (let path of penAndInkFiles){
-    //     penAndInkURLs.push(await Bun.file(path))
-    // }
-    // for (let path of pixelFiles){
-    //     pixelURLs.push(await Bun.file(path))
-    // }
-    // for (let path of photoshopFiles){
-    //     photoshopURLs.push(await Bun.file(path))
-    // }
-    
-//     return new ArtURLs(JSON.stringify(digitalURLs), penAndInkURLs, pixelURLs, photoshopURLs);
-// }
-
 
 function serveArtFiles(digitalFiles: string[], penAndInkFiles: string[], pixelFiles: string[], photoshopFiles: string[]) {
     const digitalURLs: string[] = []
@@ -94,7 +41,6 @@ class Client {
 
 const server = Bun.serve({
     port: PORT,
-    //hostname: HOST_NAME,
     routes: {
         "/": index,
         "/index.html": index,
@@ -102,10 +48,6 @@ const server = Bun.serve({
         "/art.html": art,
         "/about.html": about,
         "/favicon.ico": Bun.file("./favicon.ico"),
-        // "/art/digital/*": ({url}) => {return serveRes(url, "digital")},
-        // "/art/pen-and-ink/*": ({url}) => {return serveRes(url, "pen-and-ink/")},
-        // "/art/pixel/*": ({url}) => {return serveRes(url, "pixel")},
-        //"/art/": new Response(""),
         "/art/digital/*": (req) => { let file = Bun.file("." + new URL(req.url).pathname); return new Response(file)},
         "/art/pen-and-ink/*": (req) => { let file = Bun.file("." + new URL(req.url).pathname); return new Response(file)},
         "/art/pixel/*": (req) => { let file = Bun.file("." + new URL(req.url).pathname); return new Response(file)},
